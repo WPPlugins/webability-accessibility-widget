@@ -1,0 +1,122 @@
+=== WebAbility Accessibility Widget ===
+Contributors: webability.io
+Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget, wordpress accessibility
+Requires at least: 5.8
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Easy-to-use accessibility widget that makes your website compliant with WCAG and ADA standards. Simple setup with customizable positioning.
+
+== Description ==
+
+[WebAbility Accessibility Widget](https://www.webability.io/widget) is a powerful yet simple plugin that adds a comprehensive accessibility toolbar to your WordPress website. Our widget helps make your site compliant with [WCAG](https://www.webability.io/compliance/wcag) 2.2 AA, [ADA](https://www.webability.io/compliance/ada), [AODA](https://www.webability.io/compliance/aoda) and [EAA](https://www.webability.io/compliance/eaa) standards, ensuring equal access for all users.
+
+* Fix compliance issues in minutes
+* WebAbility.io helps you meet accessibility standards without manual coding or expensive audits.
+* Auto-detect accessibility barriers across text, navigation, media, and forms
+* Apply AI-powered real-time fixes to alt text, structure, and keyboard navigation
+* Adapt to new standards like WCAG 2.2 with continuous updates
+
+= Key Features =
+
+* **Easy Setup**: One-click installation with automatic script generation
+* **Customizable Position**: Choose from 4 corner positions (bottom-right, bottom-left, top-right, top-left)
+* **Pixel-Perfect Positioning**: Fine-tune widget placement with offset controls
+* **Domain Verification**: Built-in verification system to ensure proper setup
+* **Lightweight**: Minimal impact on your site's performance
+* **Responsive Design**: Works seamlessly on all devices
+* **Privacy Focused**: No tracking, no data collection
+
+= Accessibility Features =
+
+* Webability Accessibility Widget lets users adjust text size, color contrast, and cursor settings
+* Screen reader compatibility
+* Keyboard navigation support
+* Offer text-to-voice options for users who need auditory support
+* The widget is fully customizable to match your brand while giving users the accessibility tools they need.
+
+= Champion a more inclusive internet =
+
+* Meet key compliance guidelines while staying welcoming to all users
+* Show customers your brand values inclusivity and accessibility
+* Create a safer, more respectful online space for every visitor
+* Making your website accessible shouldn’t be complicated—or expensive.
+
+With WebAbility.io, you can meet global standards, protect your brand, and welcome every visitor confidently.
+
+
+**Learn More**: [How to Make My WordPress Website Accessible in 2025: A Complete Guide](https://www.webability.io/blog/how-to-make-my-wordpress-website-accessible-in-2025-a-complete-guide)
+
+== Installation ==
+
+1. Sign up for [Webability](https://app.webability.io). If you already have an account, select **Log in**.
+2. Add your domain in the **Add Domain** tab. Start your 30 or 15 day free trial.
+3. In your WordPress dashboard, go to **Plugins > Add Plugins**. Search for WebAbility Accessibility Widget.
+4. Select **Install Now**. Once it’s installed, the **Install Now** button will change to Activate.
+5. Select **Activate**.
+3. Go to Settings > WebAbility to configure the widget.
+4. Enable the widget and customize the position to your preference.
+5. Use the verify button to ensure your domain is properly configured.
+
+= Service Provider Information =
+
+**Service Provider**: [WebAbility.io](https://www.webability.io/)  
+**Terms of Service**: https://www.webability.io/terms-of-use  
+**Privacy Policy**: https://www.webability.io/privacy-policy  
+
+By using this plugin, you acknowledge that your website will connect to WebAbility.io services as described above. We recommend reviewing WebAbility's terms of service and privacy policy to understand how they handle data.
+
+**Note**: This plugin is developed to work with WebAbility.io services. You must have an active account with WebAbility.io for the widget to function properly.
+
+== Frequently Asked Questions ==
+
+= Do I need a WebAbility account? =
+
+Yes, you need to register your domain at WebAbility.io to use this widget. The plugin includes a verification system to check if your domain is properly registered.
+
+= Is the widget customizable? =
+
+Yes! You can choose from 4 corner positions and fine-tune the placement with pixel-perfect offset controls.
+
+= Does this affect my site's performance? =
+
+No, the WebAbility widget is designed to be lightweight and loads asynchronously to minimize any impact on your site's speed.
+
+= Is it compatible with my theme? =
+
+Yes, the WebAbility widget is designed to work with any WordPress theme as it's positioned absolutely on the page.
+
+= Can I hide the widget for logged-in users? =
+
+Yes, there's an option to exclude the widget from appearing for logged-in users (like administrators).
+
+= Is this GDPR compliant? =
+
+Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release
+* Automatic script generation
+* Customizable widget positioning
+* Domain verification system
+* Offset controls for precise placement
+* Multi-language support preparation
+* WordPress 6.8 compatibility
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release of WebAbility Accessibility Widget. Simple setup and powerful accessibility features.
+
+== Support ==
+
+Contact the Webability support team at support@webability.io
+
+== Privacy Policy ==
+
+This plugin does not collect any personal data. The WebAbility widget respects user privacy and operates in compliance with GDPR and other privacy regulations.
