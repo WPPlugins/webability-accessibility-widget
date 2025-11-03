@@ -2,11 +2,19 @@
 if (!defined('ABSPATH')) exit;
 
 add_action('admin_menu', function () {
-  add_options_page('WebAbility', 'WebAbility', 'manage_options', 'webability', 'webability_acwg_render_admin_page');
+  add_menu_page(
+    'WebAbility Accessibility Widget', // Page title
+    'WebAbility', // Menu title
+    'manage_options', // Capability
+    'webability', // Menu slug
+    'webability_acwg_render_admin_page', // Function
+    'dashicons-universal-access', // Icon (accessibility icon)
+    30 // Position (after Comments)
+  );
 });
 
 add_action('admin_enqueue_scripts', function($hook){
-  if ($hook !== 'settings_page_webability') return;
+  if ($hook !== 'toplevel_page_webability') return;
   wp_enqueue_script('webability-acwg-admin', plugins_url('../wa-admin.js', __FILE__), ['jquery'], '1.0.0', true);
   wp_localize_script('webability-acwg-admin', 'WEBABILITY_ACWG_VERIFY', [
     'ajax' => admin_url('admin-ajax.php'),

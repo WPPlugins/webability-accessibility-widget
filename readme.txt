@@ -1,10 +1,10 @@
 === WebAbility Accessibility Widget ===
-Contributors: webability.io
-Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget, wordpress accessibility
+Contributors: subaigwebability
+Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,13 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.0.0 =
+* MAJOR UPDATE: Moved plugin to top-level admin menu for better accessibility
+* Updated to WebAbility Widget v2 with enhanced features
+* Added accessibility icon (universal access) to admin menu
+* Improved user experience with prominent menu placement
+* Better integration with WordPress admin interface
+
 = 1.0.0 =
 * Initial release
 * Automatic script generation
@@ -109,6 +116,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Major update with improved admin interface and Widget v2. Plugin now appears as top-level menu item with accessibility icon.
 
 = 1.0.0 =
 Initial release of WebAbility Accessibility Widget. Simple setup and powerful accessibility features.

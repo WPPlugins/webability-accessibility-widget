@@ -17,7 +17,7 @@ add_action('wp_enqueue_scripts', function () {
   // Enqueue WebAbility script with user settings
   wp_enqueue_script(
     'webability-widget',
-    'https://widget.webability.io/widget.min.js',
+    'https://widget-v2.webability.io/widget.min.js',
     array(),
     '1.0.0',
     true // Load in footer
