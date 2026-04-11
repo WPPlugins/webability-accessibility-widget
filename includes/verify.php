@@ -12,15 +12,12 @@ add_action('wp_ajax_webability_acwg_verify', function () {
   $domain = $parsed['host'];
   $url  = 'https://api.webability.io/get-site?url=' . rawurlencode($domain);
   
-  // WebAbility API token (embedded for easy setup)
-  $api_token = "s54OL108w3-1sU5dJEZGY-secretive";
-  
-  $resp = wp_remote_get($url, [ 
-    'timeout' => 10, 
+  $resp = wp_remote_get($url, [
+    'timeout'    => 10,
     'user-agent' => 'WebAbility-WordPress-Plugin/1.0',
-    'headers' => [
-      'Authorization' => 'Bearer ' . $api_token
-    ]
+    'headers'    => [
+      'Authorization' => 'Bearer s54OL108w3-1sU5dJEZGY-secretive',
+    ],
   ]);
 
   if (is_wp_error($resp)) {

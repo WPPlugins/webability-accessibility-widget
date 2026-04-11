@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Easy-to-use accessibility widget that makes your website compliant with WCAG and
 = Key Features =
 
 * **Easy Setup**: One-click installation with automatic script generation
-* **Customizable Position**: Choose from 4 corner positions (bottom-right, bottom-left, top-right, top-left)
+* **Customizable Position**: Choose from 8 positions (corners, center sides, top/bottom center)
 * **Pixel-Perfect Positioning**: Fine-tune widget placement with offset controls
 * **Domain Verification**: Built-in verification system to ensure proper setup
 * **Lightweight**: Minimal impact on your site's performance
@@ -99,6 +99,13 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.1.0 =
+* NEW: Language selector — choose widget language or auto-detect from site locale
+* NEW: Icon type selector — 7 icon styles to match your brand
+* NEW: 8 widget positions — added center-right, center-left, top-center, bottom-center
+* NEW: Analyzer integration — optional data-asw-analyzer attribute for AI-powered fix suggestions
+* IMPROVED: Script loading rewritten for cleaner attribute handling and better compatibility
+
 = 2.0.0 =
 * MAJOR UPDATE: Moved plugin to top-level admin menu for better accessibility
 * Updated to WebAbility Widget v2 with enhanced features
@@ -116,6 +123,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+New: Language selector, 8 widget positions, icon type selector, analyzer integration. Improved script loading.
 
 = 2.0.0 =
 Major update with improved admin interface and Widget v2. Plugin now appears as top-level menu item with accessibility icon.

@@ -3,7 +3,7 @@
  * Plugin Name: WebAbility Accessibility Widget
  * Plugin URI: https://webability.io/
  * Description: Easy-to-use accessibility widget that makes your website compliant with WCAG and ADA standards. Simple setup with customizable positioning.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: WebAbility.io
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin version constant
-define('WEBABILITY_WIDGET_VERSION', '2.0.0');
+define('WEBABILITY_WIDGET_VERSION', '2.1.0');
 
 // Define plugin paths
 define('WEBABILITY_WIDGET_PATH', plugin_dir_path(__FILE__));
