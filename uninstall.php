@@ -19,6 +19,7 @@ delete_option('webability_theme_fixes');
 delete_option('webability_fix_backups');
 delete_option('webability_acwg_statement');
 delete_option('webability_acwg_statement_page_id');
+delete_option('webability_verified');
 
 // For multisite installations
 if (is_multisite()) {
@@ -37,6 +38,7 @@ if (is_multisite()) {
         delete_option('webability_fix_backups');
         delete_option('webability_acwg_statement');
         delete_option('webability_acwg_statement_page_id');
+        delete_option('webability_verified');
         restore_current_blog();
     }
 }

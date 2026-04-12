@@ -39,5 +39,8 @@ add_action('wp_ajax_webability_acwg_verify', function () {
   // Check if domain verification was successful
   $detected = isset($data['success']) && $data['success'] === true;
 
+  // Persist the verification result so it renders on next page load
+  update_option('webability_verified', $detected ? 1 : 0, true);
+
   wp_send_json(['ok'=>$detected, 'raw'=>$data, 'domain'=>$domain]);
 });

@@ -1,20 +1,34 @@
 (function(){
   // ── Verify button (Settings tab) ──
   var btn = document.getElementById('webability-acwg-verify');
-  var out = document.getElementById('webability-acwg-status');
+  var statusBox = document.getElementById('wa-verify-status');
+  var statusIcon = statusBox ? statusBox.querySelector('.wa-verify-icon') : null;
+  var statusMsg = statusBox ? statusBox.querySelector('.wa-verify-msg') : null;
   if(btn){
     btn.addEventListener('click', async function(e){
       e.preventDefault();
-      out.textContent = 'Checking…';
+      if(statusMsg) statusMsg.textContent = 'Checking…';
+      if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
+      if(statusBox) statusBox.className = 'wa-verify-status wa-verify-checking';
       try {
         var u = new URL(WEBABILITY_ACWG_VERIFY.ajax);
         u.searchParams.set('action','webability_acwg_verify');
         u.searchParams.set('nonce', WEBABILITY_ACWG_VERIFY.nonce);
         var r = await fetch(u.toString(), { credentials:'same-origin' });
         var j = await r.json();
-        out.textContent = j.ok ? '✅ Widget detected' : '❌ Not detected';
+        if(j.ok){
+          if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>';
+          if(statusMsg) statusMsg.textContent = 'Widget detected';
+          if(statusBox) statusBox.className = 'wa-verify-status wa-verify-success';
+        } else {
+          if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>';
+          if(statusMsg) statusMsg.textContent = 'Not detected — register your domain at webability.io';
+          if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
+        }
       } catch(err){
-        out.textContent = '❌ Error verifying';
+        if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+        if(statusMsg) statusMsg.textContent = 'Error verifying — please try again';
+        if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
       }
     });
   }
@@ -31,8 +45,8 @@
       var size = designForm.querySelector('input[name$="[trigger_size]"]:checked');
       if(size && previewBtn){
         var dim = size.value === 'small' ? 36 : size.value === 'large' ? 52 : 44;
-        var img = previewBtn.querySelector('img');
-        if(img){ img.width = dim; img.height = dim; }
+        var icon = previewBtn.querySelector('svg') || previewBtn.querySelector('img');
+        if(icon){ icon.setAttribute('width', dim); icon.setAttribute('height', dim); }
       }
 
       var iconType = designForm.querySelector('input[name$="[icon_type]"]:checked');

@@ -6,12 +6,22 @@
 /* Focus styles — accessibility product must have visible focus */
 #webability-scanner button:focus-visible,
 #webability-scanner input:focus-visible,
-#webability-scanner a:focus-visible {
+#webability-scanner a:focus-visible,
+#webability-design button:focus-visible,
+#webability-design input:focus-visible,
+#webability-design a:focus-visible,
+#webability-statement button:focus-visible,
+#webability-statement input:focus-visible,
+#webability-statement a:focus-visible {
     outline: 2px solid #0052CC;
     outline-offset: 2px;
 }
 #webability-scanner button:focus:not(:focus-visible),
-#webability-scanner input:focus:not(:focus-visible) {
+#webability-scanner input:focus:not(:focus-visible),
+#webability-design button:focus:not(:focus-visible),
+#webability-design input:focus:not(:focus-visible),
+#webability-statement button:focus:not(:focus-visible),
+#webability-statement input:focus:not(:focus-visible) {
     outline: none;
 }
 
@@ -205,6 +215,7 @@
 .wa-progress-fill {
     height: 100%; width: 0; background: #0052CC;
     border-radius: 3px; transition: width 0.4s ease;
+    will-change: width;
 }
 #wa-scan-status { color: #646970; margin-top: 8px; font-size: 13px; }
 
@@ -212,9 +223,9 @@
 .wa-btn-fix-all {
     background: #d63638; color: #fff;
     border: none; border-radius: 6px;
-    padding: 8px 20px; font-size: 13px; font-weight: 600;
+    padding: 10px 20px; font-size: 13px; font-weight: 600;
     cursor: pointer; transition: background 0.15s;
-    min-height: 36px;
+    min-height: 44px;
 }
 .wa-btn-fix-all:hover { background: #b32d2f; }
 .wa-btn-fix-all:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -222,9 +233,9 @@
 .wa-btn-rescan {
     background: #fff; color: #1e1e1e;
     border: 1px solid #dcdcde; border-radius: 6px;
-    padding: 8px 20px; font-size: 13px; font-weight: 500;
+    padding: 10px 20px; font-size: 13px; font-weight: 500;
     cursor: pointer; transition: all 0.15s;
-    min-height: 36px;
+    min-height: 44px;
 }
 .wa-btn-rescan:hover { background: #f6f7f7; border-color: #c3c4c7; }
 
@@ -318,6 +329,7 @@
     background: #0a6518;
     border-radius: 2px;
     transition: width 0.4s ease;
+    will-change: width;
 }
 
 .wa-category-btn::after {
@@ -440,9 +452,10 @@
 .wa-btn-apply {
     background: #0052CC; color: #fff;
     border: none; border-radius: 6px;
-    padding: 8px 20px; font-size: 13px; font-weight: 600;
+    padding: 10px 20px; font-size: 13px; font-weight: 600;
     cursor: pointer; transition: background 0.15s;
     white-space: nowrap;
+    min-height: 44px;
 }
 .wa-btn-apply:hover { background: #003d99; }
 .wa-btn-apply:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -509,22 +522,23 @@
     flex: 1;
     border-radius: 4px;
     font-size: 13px;
-    padding: 6px 10px;
+    padding: 10px 12px;
     border: 1px solid #dcdcde;
-    min-height: 36px;
+    min-height: 44px;
+    box-sizing: border-box;
 }
 .wa-btn-scan-add {
     background: #0052CC;
     color: #fff;
     border: none;
     border-radius: 6px;
-    padding: 8px 20px;
+    padding: 10px 20px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 44px;
 }
 .wa-btn-scan-add:hover { background: #003d99; }
 .wa-btn-scan-add:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -596,6 +610,7 @@
     height: 100%;
     border-radius: 3px;
     transition: width 0.4s ease;
+    will-change: width;
 }
 .wa-scan-progress-fill.wa-chip-error { background: #d63638; }
 .wa-scan-progress-fill.wa-chip-warning { background: #dba617; }
@@ -622,11 +637,12 @@
     color: #fff;
     border: none;
     border-radius: 4px;
-    padding: 4px 12px;
+    padding: 8px 14px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s;
+    min-height: 36px;
 }
 .wa-btn-view-scan:hover { background: #003d99; }
 .wa-btn-view-scan:disabled { background: #646970; cursor: default; }
@@ -636,13 +652,18 @@
     background: none;
     border: 1px solid #dcdcde;
     border-radius: 4px;
-    padding: 4px 8px;
+    padding: 8px 10px;
     font-size: 14px;
     cursor: pointer;
     color: #646970;
     transition: all 0.15s;
     line-height: 1;
     margin-left: 4px;
+    min-height: 36px;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 .wa-btn-rescan-url:hover { border-color: #0052CC; color: #0052CC; }
 .wa-btn-delete-scan:hover { border-color: #d63638; color: #d63638; }
@@ -802,6 +823,7 @@
     background: #fff;
 }
 .wa-position-cell:hover { border-color: #a7aaad; }
+.wa-position-cell:focus-within { outline: 2px solid #0052CC; outline-offset: 2px; }
 .wa-position-cell.wa-position-active {
     border-color: #0052CC;
     background: #f0f6ff;
@@ -856,7 +878,7 @@
 }
 .wa-offset-unit {
     font-size: 12px;
-    color: #a7aaad;
+    color: #646970;
 }
 
 /* ── Color Swatches ── */
@@ -884,6 +906,8 @@
     box-sizing: border-box;
 }
 .wa-swatch-circle:hover { transform: scale(1.1); }
+.wa-color-swatch:focus-within .wa-swatch-circle,
+.wa-color-custom:focus-within .wa-swatch-circle { outline: 2px solid #0052CC; outline-offset: 2px; }
 .wa-color-active .wa-swatch-circle {
     border-color: #1e1e1e;
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0052CC;
@@ -913,6 +937,7 @@
     background: #fff;
 }
 .wa-size-option:hover { border-color: #a7aaad; }
+.wa-size-option:focus-within { outline: 2px solid #0052CC; outline-offset: 2px; }
 .wa-size-option.wa-size-active {
     border-color: #0052CC;
     background: #f0f6ff;
@@ -940,6 +965,7 @@
     background: #fff;
 }
 .wa-icon-type-option:hover { border-color: #a7aaad; }
+.wa-icon-type-option:focus-within { outline: 2px solid #0052CC; outline-offset: 2px; }
 .wa-icon-type-option.wa-icon-type-active {
     border-color: #0052CC;
     background: #f0f6ff;
@@ -1011,7 +1037,7 @@
     flex: 1;
     text-align: center;
     font-size: 11px;
-    color: #a7aaad;
+    color: #646970;
     font-family: "SF Mono", Monaco, Menlo, monospace;
 }
 .wa-preview-viewport {
@@ -1199,8 +1225,8 @@
 .wa-stmt-output ol li { margin-bottom: 8px; }
 .wa-stmt-output hr { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
 .wa-stmt-output em { color: #6b7280; font-style: italic; }
-.wa-stmt-output a { color: #2563eb; text-decoration: none; }
-.wa-stmt-output a:hover { text-decoration: underline; }
+.wa-stmt-output a { color: #2563eb; text-decoration: underline; }
+.wa-stmt-output a:hover { text-decoration: none; }
 .wa-stmt-output strong { color: #111827; font-weight: 600; }
 
 .wa-stmt-empty {
@@ -1279,6 +1305,10 @@
     border-color: #93c5fd;
     background: #eff6ff;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.06);
+}
+.wa-enhancement-option:focus-within {
+    outline: 2px solid #0052CC;
+    outline-offset: 2px;
 }
 #webability-statement .wa-enhancement-option input[type="checkbox"] {
     margin-top: 2px;
@@ -1386,7 +1416,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     .wa-progress-fill,
-    .wa-cat-progress-fill { transition: none; }
+    .wa-cat-progress-fill,
+    .wa-scan-progress-fill { transition: none; will-change: auto; }
     .wa-toast { transition: none; }
     .wa-spinner { animation: none; }
     .wa-preview-widget-btn { transition: none; }
@@ -1753,7 +1784,7 @@
     border-left: none;
     border-radius: 0 8px 8px 0;
     font-size: 13px;
-    color: #6b7280;
+    color: #4b5563;
     box-sizing: border-box;
 }
 
@@ -1845,8 +1876,16 @@
 }
 .wa-verify-msg {
     font-size: 13px;
-    color: #9ca3af;
+    color: #646970;
     margin: 0;
+}
+.wa-verify-success .wa-verify-msg {
+    color: #16a34a;
+    font-weight: 600;
+}
+.wa-verify-error .wa-verify-msg {
+    color: #dc2626;
+    font-weight: 600;
 }
 .wa-btn-verify {
     display: flex !important;

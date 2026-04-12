@@ -88,28 +88,7 @@ function webability_acwg_render_design_page() {
                         </div>
                     </div>
 
-                    <!-- Color -->
-                    <div class="wa-design-card">
-                        <h3 class="wa-design-card-title">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/></svg>
-                            Color
-                        </h3>
-                        <p class="wa-design-card-desc">Match the widget to your brand.</p>
-                        <div class="wa-color-swatches">
-                            <?php foreach ($colors as $hex): ?>
-                            <label class="wa-color-swatch <?php echo $o['widget_color'] === $hex ? 'wa-color-active' : ''; ?>">
-                                <input type="radio" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[widget_color]" value="<?php echo esc_attr($hex); ?>" <?php checked($o['widget_color'], $hex); ?>>
-                                <span class="wa-swatch-circle" style="background: <?php echo esc_attr($hex); ?>;"></span>
-                            </label>
-                            <?php endforeach; ?>
-                            <label class="wa-color-custom">
-                                <input type="color" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[widget_color_picker]" value="<?php echo esc_attr($o['widget_color']); ?>" class="wa-color-input">
-                                <span class="wa-swatch-circle wa-swatch-custom">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
+                    <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[widget_color]" value="<?php echo esc_attr($o['widget_color']); ?>">
 
                     <!-- Size & Language -->
                     <div class="wa-design-card wa-design-card-split">
@@ -132,7 +111,7 @@ function webability_acwg_render_design_page() {
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 Language
                             </h3>
-                            <select name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[language]" class="wa-select">
+                            <select name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[language]" class="wa-select" aria-label="Widget language">
                                 <?php foreach ($languages as $val => $label): ?>
                                 <option value="<?php echo esc_attr($val); ?>" <?php selected($o['language'], $val); ?>><?php echo esc_html($label); ?></option>
                                 <?php endforeach; ?>
@@ -153,7 +132,7 @@ function webability_acwg_render_design_page() {
                                 <input type="radio" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[icon_type]" value="<?php echo esc_attr($val); ?>" <?php checked($o['icon_type'], $val); ?>>
                                 <span class="wa-icon-type-label"><?php echo esc_html($label); ?></span>
                                 <?php if ($val === 'm-full'): ?>
-                                <img src="<?php echo esc_url(WEBABILITY_WIDGET_URL . 'assets/full_widget_icon.svg'); ?>" alt="Full Widget" width="32" height="32">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.5"/><path d="M7.5 11h9M12 11v6M9 17l3-3 3 3"/></svg>
                                 <?php elseif ($val === 'm-compact'): ?>
                                 <span class="wa-icon-type-badge wa-badge-compact">Site Accessibility</span>
                                 <?php else: ?>
@@ -194,7 +173,7 @@ function webability_acwg_render_design_page() {
                                     <div class="wa-preview-block wa-preview-block-md"></div>
                                 </div>
                                 <div class="wa-preview-widget-btn" id="wa-preview-btn" data-position="<?php echo esc_attr($o['position']); ?>" data-icon-type="<?php echo esc_attr($o['icon_type']); ?>">
-                                    <img src="<?php echo esc_url(WEBABILITY_WIDGET_URL . 'assets/full_widget_icon.svg'); ?>" alt="Widget" width="44" height="44">
+                                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.5"/><path d="M7.5 11h9M12 11v6M9 17l3-3 3 3"/></svg>
                                 </div>
                             </div>
                         </div>

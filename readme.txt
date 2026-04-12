@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,19 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.3.1 =
+* FIX: Resolve all WCAG AA violations across admin tabs (axe-core 4.9.1 clean)
+* FIX: Add aria-labels to color swatches, color picker, language select
+* FIX: Link offset inputs to labels on Settings tab
+* FIX: Color contrast on offset units, preview URL, verify message
+* FIX: Add underline to statement output links
+* FIX: Extend focus-visible styles to Design and Statement tabs
+* FIX: Bump touch targets to 44px minimum (WCAG 2.5.8)
+
+= 2.3.0 =
+* CHORE: Remove dead code from scanner
+* CHORE: Clean up uninstall script
+
 = 2.2.0 =
 * NEW: Built-in Accessibility Scanner -- scan your site for WCAG issues directly from WP admin
 * NEW: Native WordPress Fixes -- fix image alt text, heading hierarchy, empty links at the WordPress level
@@ -133,6 +146,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Fix: All admin tabs now pass WCAG AA (axe-core clean). Improved touch targets, focus indicators, color contrast, and form labels.
 
 = 2.2.0 =
 New: Built-in accessibility scanner with native WordPress fixes. Scan for WCAG issues and fix them directly in your dashboard.

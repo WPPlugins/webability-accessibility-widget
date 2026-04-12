@@ -20,11 +20,12 @@ add_action('admin_enqueue_scripts', function($hook){
     'ajax' => admin_url('admin-ajax.php'),
     'nonce' => wp_create_nonce('webability_acwg_verify_nonce'),
   ]);
-  wp_enqueue_script('webability-acwg-scanner', plugins_url('../wa-admin-scanner.js', __FILE__), [], WEBABILITY_WIDGET_VERSION, true);
-  wp_localize_script('webability-acwg-scanner', 'WEBABILITY_SCANNER', [
-    'ajax'  => admin_url('admin-ajax.php'),
-    'nonce' => wp_create_nonce('webability_acwg_scanner_nonce'),
-  ]);
+  // Scanner JS disabled for now
+  // wp_enqueue_script('webability-acwg-scanner', plugins_url('../wa-admin-scanner.js', __FILE__), [], WEBABILITY_WIDGET_VERSION, true);
+  // wp_localize_script('webability-acwg-scanner', 'WEBABILITY_SCANNER', [
+  //   'ajax'  => admin_url('admin-ajax.php'),
+  //   'nonce' => wp_create_nonce('webability_acwg_scanner_nonce'),
+  // ]);
   wp_enqueue_style('webability-acwg-scanner-css', plugins_url('../wa-admin-scanner.css', __FILE__), [], WEBABILITY_WIDGET_VERSION);
 });
 
@@ -41,9 +42,11 @@ function webability_acwg_render_admin_page() {
       <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=design')); ?>" class="nav-tab <?php echo $active_tab === 'design' ? 'nav-tab-active' : ''; ?>">
         <?php esc_html_e('Widget Design', 'webability-accessibility-widget'); ?>
       </a>
+      <!-- Scanner tab disabled for now
       <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=scanner')); ?>" class="nav-tab <?php echo $active_tab === 'scanner' ? 'nav-tab-active' : ''; ?>">
         <?php esc_html_e('Scanner', 'webability-accessibility-widget'); ?>
       </a>
+      -->
       <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=statement')); ?>" class="nav-tab <?php echo $active_tab === 'statement' ? 'nav-tab-active' : ''; ?>">
         <?php esc_html_e('Statement', 'webability-accessibility-widget'); ?>
       </a>
@@ -88,8 +91,8 @@ function webability_acwg_render_admin_page() {
                 </h3>
                 <p class="wa-design-card-desc">Choose where the accessibility widget appears on your website.</p>
                 <div class="wa-form-group">
-                  <label class="wa-label">Widget Position</label>
-                  <select name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[position]" class="wa-select">
+                  <label class="wa-label" for="wa-settings-position">Widget Position</label>
+                  <select id="wa-settings-position" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[position]" class="wa-select">
                     <?php
                     $positions = ['bottom-right'=>'Bottom Right','bottom-left'=>'Bottom Left','top-right'=>'Top Right','top-left'=>'Top Left'];
                     foreach ($positions as $val => $label):
@@ -100,16 +103,16 @@ function webability_acwg_render_admin_page() {
                 </div>
                 <div class="wa-offset-inline">
                   <div class="wa-form-group wa-form-half">
-                    <label class="wa-label">Offset X</label>
+                    <label class="wa-label" for="wa-settings-offset-x">Offset X</label>
                     <div class="wa-input-with-unit">
-                      <input type="number" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[offset_x]" value="<?php echo esc_attr($o['offset_x']); ?>" min="-999" max="999" class="wa-input">
+                      <input type="number" id="wa-settings-offset-x" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[offset_x]" value="<?php echo esc_attr($o['offset_x']); ?>" min="-999" max="999" class="wa-input">
                       <span class="wa-unit">px</span>
                     </div>
                   </div>
                   <div class="wa-form-group wa-form-half">
-                    <label class="wa-label">Offset Y</label>
+                    <label class="wa-label" for="wa-settings-offset-y">Offset Y</label>
                     <div class="wa-input-with-unit">
-                      <input type="number" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[offset_y]" value="<?php echo esc_attr($o['offset_y']); ?>" min="-999" max="999" class="wa-input">
+                      <input type="number" id="wa-settings-offset-y" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[offset_y]" value="<?php echo esc_attr($o['offset_y']); ?>" min="-999" max="999" class="wa-input">
                       <span class="wa-unit">px</span>
                     </div>
                   </div>
@@ -146,17 +149,21 @@ function webability_acwg_render_admin_page() {
                   Verify Installation
                 </h3>
                 <p class="wa-design-card-desc">Confirm your domain is registered on your WebAbility.io account.</p>
-                <div class="wa-verify-status" id="wa-verify-status">
+                <?php $verified = get_option('webability_verified', 0); ?>
+                <div class="wa-verify-status <?php echo $verified ? 'wa-verify-success' : ''; ?>" id="wa-verify-status">
                   <div class="wa-verify-icon">
+                    <?php if ($verified): ?>
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                    <?php else: ?>
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <?php endif; ?>
                   </div>
-                  <p class="wa-verify-msg">Not verified yet</p>
+                  <p class="wa-verify-msg"><?php echo $verified ? 'Widget detected' : 'Not verified yet'; ?></p>
                 </div>
                 <button type="button" id="webability-acwg-verify" class="button button-primary wa-btn-verify">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                  Verify Domain
+                  <?php echo $verified ? 'Re-verify' : 'Verify Domain'; ?>
                 </button>
-                <span id="webability-acwg-status"></span>
               </div>
 
               <div class="wa-design-card wa-quick-links">
@@ -179,10 +186,12 @@ function webability_acwg_render_admin_page() {
     <div class="wa-tab-content">
       <?php webability_acwg_render_design_page(); ?>
     </div>
-    <?php elseif ($active_tab === 'scanner'): ?>
+    <?php /* Scanner disabled for now
+    elseif ($active_tab === 'scanner'): ?>
     <div class="wa-tab-content">
       <?php webability_acwg_render_scanner_page(); ?>
     </div>
+    <?php */ ?>
     <?php elseif ($active_tab === 'statement'): ?>
     <div class="wa-tab-content">
       <?php webability_acwg_render_statement_page(); ?>
