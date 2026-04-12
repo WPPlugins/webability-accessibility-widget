@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ Easy-to-use accessibility widget that makes your website compliant with WCAG and
 = Key Features =
 
 * **Easy Setup**: One-click installation with automatic script generation
+* **Accessibility Scanner**: Scan your site for WCAG violations powered by AI
+* **Native WordPress Fixes**: Fix alt text, headings, skip navigation, and more directly in WordPress
 * **Customizable Position**: Choose from 8 positions (corners, center sides, top/bottom center)
 * **Pixel-Perfect Positioning**: Fine-tune widget placement with offset controls
 * **Domain Verification**: Built-in verification system to ensure proper setup
@@ -43,7 +45,7 @@ Easy-to-use accessibility widget that makes your website compliant with WCAG and
 * Meet key compliance guidelines while staying welcoming to all users
 * Show customers your brand values inclusivity and accessibility
 * Create a safer, more respectful online space for every visitor
-* Making your website accessible shouldn’t be complicated—or expensive.
+* Making your website accessible shouldn't be complicated--or expensive.
 
 With WebAbility.io, you can meet global standards, protect your brand, and welcome every visitor confidently.
 
@@ -55,7 +57,7 @@ With WebAbility.io, you can meet global standards, protect your brand, and welco
 1. Sign up for [Webability](https://app.webability.io). If you already have an account, select **Log in**.
 2. Add your domain in the **Add Domain** tab. Start your 30 or 15 day free trial.
 3. In your WordPress dashboard, go to **Plugins > Add Plugins**. Search for WebAbility Accessibility Widget.
-4. Select **Install Now**. Once it’s installed, the **Install Now** button will change to Activate.
+4. Select **Install Now**. Once it's installed, the **Install Now** button will change to Activate.
 5. Select **Activate**.
 3. Go to Settings > WebAbility to configure the widget.
 4. Enable the widget and customize the position to your preference.
@@ -63,9 +65,9 @@ With WebAbility.io, you can meet global standards, protect your brand, and welco
 
 = Service Provider Information =
 
-**Service Provider**: [WebAbility.io](https://www.webability.io/)  
-**Terms of Service**: https://www.webability.io/terms-of-use  
-**Privacy Policy**: https://www.webability.io/privacy-policy  
+**Service Provider**: [WebAbility.io](https://www.webability.io/)
+**Terms of Service**: https://www.webability.io/terms-of-use
+**Privacy Policy**: https://www.webability.io/privacy-policy
 
 By using this plugin, you acknowledge that your website will connect to WebAbility.io services as described above. We recommend reviewing WebAbility's terms of service and privacy policy to understand how they handle data.
 
@@ -99,11 +101,19 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.2.0 =
+* NEW: Built-in Accessibility Scanner -- scan your site for WCAG issues directly from WP admin
+* NEW: Native WordPress Fixes -- fix image alt text, heading hierarchy, empty links at the WordPress level
+* NEW: Theme-level fixes -- auto-inject skip navigation, focus indicators, and lang attribute
+* NEW: Tabbed admin interface -- Widget Settings and Scanner tabs
+* NEW: Fix All button for batch auto-fixing
+* NEW: Scan history and progress tracking
+
 = 2.1.0 =
-* NEW: Language selector — choose widget language or auto-detect from site locale
-* NEW: Icon type selector — 7 icon styles to match your brand
-* NEW: 8 widget positions — added center-right, center-left, top-center, bottom-center
-* NEW: Analyzer integration — optional data-asw-analyzer attribute for AI-powered fix suggestions
+* NEW: Language selector -- choose widget language or auto-detect from site locale
+* NEW: Icon type selector -- 7 icon styles to match your brand
+* NEW: 8 widget positions -- added center-right, center-left, top-center, bottom-center
+* NEW: Analyzer integration -- optional data-asw-analyzer attribute for AI-powered fix suggestions
 * IMPROVED: Script loading rewritten for cleaner attribute handling and better compatibility
 
 = 2.0.0 =
@@ -123,6 +133,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+New: Built-in accessibility scanner with native WordPress fixes. Scan for WCAG issues and fix them directly in your dashboard.
 
 = 2.1.0 =
 New: Language selector, 8 widget positions, icon type selector, analyzer integration. Improved script loading.

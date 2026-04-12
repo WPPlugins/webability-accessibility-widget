@@ -3,7 +3,7 @@
  * Plugin Name: WebAbility Accessibility Widget
  * Plugin URI: https://webability.io/
  * Description: Easy-to-use accessibility widget that makes your website compliant with WCAG and ADA standards. Simple setup with customizable positioning.
- * Version: 2.1.0
+ * Version: 2.3.0
  * Author: WebAbility.io
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin version constant
-define('WEBABILITY_WIDGET_VERSION', '2.1.0');
+define('WEBABILITY_WIDGET_VERSION', '2.3.0');
 
 // Define plugin paths
 define('WEBABILITY_WIDGET_PATH', plugin_dir_path(__FILE__));
@@ -32,6 +32,11 @@ require_once WEBABILITY_WIDGET_PATH . 'includes/settings.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/admin-page.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/frontend.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/verify.php';
+require_once WEBABILITY_WIDGET_PATH . 'includes/scanner.php';
+require_once WEBABILITY_WIDGET_PATH . 'includes/fixer.php';
+require_once WEBABILITY_WIDGET_PATH . 'includes/admin-scanner-page.php';
+require_once WEBABILITY_WIDGET_PATH . 'includes/admin-design-page.php';
+require_once WEBABILITY_WIDGET_PATH . 'includes/admin-statement-page.php';
 
 // Plugin activation hook
 register_activation_hook(__FILE__, 'webability_acwg_activate');
@@ -47,7 +52,7 @@ function webability_acwg_activate() {
     if (!get_option(WEBABILITY_ACWG_OPT_KEY)) {
         add_option(WEBABILITY_ACWG_OPT_KEY, webability_acwg_defaults());
     }
-    
+
     // Clear any cached data
     if (function_exists('wp_cache_flush')) {
         wp_cache_flush();

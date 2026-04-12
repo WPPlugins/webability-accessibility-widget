@@ -12,6 +12,13 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 
 // Delete plugin options
 delete_option('webability_options');
+delete_option('webability_scan_results');
+delete_option('webability_scan_meta');
+delete_option('webability_scans');
+delete_option('webability_theme_fixes');
+delete_option('webability_fix_backups');
+delete_option('webability_acwg_statement');
+delete_option('webability_acwg_statement_page_id');
 
 // For multisite installations
 if (is_multisite()) {
@@ -19,16 +26,20 @@ if (is_multisite()) {
         'number' => 0, // Get all sites
         'fields' => 'ids'
     ));
-    
+
     foreach ($sites as $site_id) {
         switch_to_blog($site_id);
         delete_option('webability_options');
+        delete_option('webability_scan_results');
+        delete_option('webability_scan_meta');
+        delete_option('webability_scans');
+        delete_option('webability_theme_fixes');
+        delete_option('webability_fix_backups');
+        delete_option('webability_acwg_statement');
+        delete_option('webability_acwg_statement_page_id');
         restore_current_blog();
     }
 }
-
-// Clean up any transients or cache
-delete_transient('webability_widget_cache');
 
 // Note: We don't delete user data here as it might be intentional to keep settings
 // Users can manually clean database if needed
