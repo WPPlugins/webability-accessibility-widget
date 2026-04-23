@@ -1,36 +1,35 @@
 (function(){
-  // ── Verify button (Settings tab) ──
+  // ── Verify (Settings tab) ──
   var btn = document.getElementById('webability-acwg-verify');
   var statusBox = document.getElementById('wa-verify-status');
-  var statusIcon = statusBox ? statusBox.querySelector('.wa-verify-icon') : null;
   var statusMsg = statusBox ? statusBox.querySelector('.wa-verify-msg') : null;
-  if(btn){
-    btn.addEventListener('click', async function(e){
-      e.preventDefault();
-      if(statusMsg) statusMsg.textContent = 'Checking…';
-      if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
-      if(statusBox) statusBox.className = 'wa-verify-status wa-verify-checking';
-      try {
-        var u = new URL(WEBABILITY_ACWG_VERIFY.ajax);
-        u.searchParams.set('action','webability_acwg_verify');
-        u.searchParams.set('nonce', WEBABILITY_ACWG_VERIFY.nonce);
-        var r = await fetch(u.toString(), { credentials:'same-origin' });
-        var j = await r.json();
-        if(j.ok){
-          if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>';
-          if(statusMsg) statusMsg.textContent = 'Widget detected';
-          if(statusBox) statusBox.className = 'wa-verify-status wa-verify-success';
-        } else {
-          if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>';
-          if(statusMsg) statusMsg.textContent = 'Not detected — register your domain at webability.io';
-          if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
-        }
-      } catch(err){
-        if(statusIcon) statusIcon.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
-        if(statusMsg) statusMsg.textContent = 'Error verifying — please try again';
+
+  async function runVerify(){
+    if(statusMsg) statusMsg.textContent = 'Checking…';
+    if(statusBox) statusBox.className = 'wa-verify-status';
+    try {
+      var u = new URL(WEBABILITY_ACWG_VERIFY.ajax);
+      u.searchParams.set('action','webability_acwg_verify');
+      u.searchParams.set('nonce', WEBABILITY_ACWG_VERIFY.nonce);
+      var r = await fetch(u.toString(), { credentials:'same-origin' });
+      var j = await r.json();
+      if(j.ok){
+        if(statusMsg) statusMsg.textContent = '✅ Domain verified';
+        if(statusBox) statusBox.className = 'wa-verify-status wa-verify-success';
+      } else {
+        if(statusMsg) statusMsg.textContent = '❌ Not detected — register at webability.io';
         if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
       }
-    });
+    } catch(err){
+      if(statusMsg) statusMsg.textContent = '❌ Error — please try again';
+      if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
+    }
+  }
+
+  if(btn){
+    btn.addEventListener('click', function(e){ e.preventDefault(); runVerify(); });
+    // Auto-verify only if not already verified
+    if(!WEBABILITY_ACWG_VERIFY.verified) runVerify();
   }
 
   // ── Widget Design tab: live preview ──
@@ -45,17 +44,20 @@
       var size = designForm.querySelector('input[name$="[trigger_size]"]:checked');
       if(size && previewBtn){
         var dim = size.value === 'small' ? 36 : size.value === 'large' ? 52 : 44;
-        var icon = previewBtn.querySelector('svg') || previewBtn.querySelector('img');
-        if(icon){ icon.setAttribute('width', dim); icon.setAttribute('height', dim); }
+        var icon = previewBtn.querySelector('.dashicons') || previewBtn.querySelector('svg') || previewBtn.querySelector('img');
+        if(icon){ icon.style.fontSize = dim + 'px'; icon.style.width = dim + 'px'; icon.style.height = dim + 'px'; }
       }
 
       var iconType = designForm.querySelector('input[name$="[icon_type]"]:checked');
+      var triggerInfo = document.getElementById('wa-custom-trigger-info');
       if(iconType && previewBtn){
         previewBtn.setAttribute('data-icon-type', iconType.value);
         if(iconType.value === 'hidden'){
           previewBtn.style.display = 'none';
+          if(triggerInfo) triggerInfo.style.display = 'block';
         } else {
           previewBtn.style.display = '';
+          if(triggerInfo) triggerInfo.style.display = 'none';
         }
       }
     }
@@ -130,20 +132,16 @@
       var email = document.getElementById('wa-stmt-email').value.trim();
       var industryEl = document.getElementById('wa-stmt-industry');
       var industry = industryEl ? industryEl.value : '';
-      var standard = document.getElementById('wa-stmt-standard');
-      var standardText = standard.options[standard.selectedIndex].text;
+      var standardText = 'WCAG 2.2 AA';
+      var language = 'English';
 
       // Optional fields
+      var brandName = (document.getElementById('wa-stmt-brand-name') || {}).value || '';
+      var brandUrl = (document.getElementById('wa-stmt-brand-url') || {}).value || '';
       var phone = (document.getElementById('wa-stmt-phone') || {}).value || '';
       var visitorAddr = (document.getElementById('wa-stmt-visitor-address') || {}).value || '';
       var postalAddr = (document.getElementById('wa-stmt-postal-address') || {}).value || '';
       var formUrl = (document.getElementById('wa-stmt-form-url') || {}).value || '';
-
-      // Enhancements
-      var enhancements = [];
-      document.querySelectorAll('.wa-enhancement-check:checked').forEach(function(cb){
-        enhancements.push(cb.value);
-      });
 
       // Validate required fields
       var requiredFields = [
@@ -173,13 +171,6 @@
         'Assign clear accessibility goals and responsibilities across departments',
         'Employ formal accessibility quality assurance methods and testing protocols'
       ];
-      if(enhancements.indexOf('add-training') !== -1){
-        orgMeasures.splice(4, 1,
-          'Enhanced Training Program: Comprehensive accessibility training for all staff including developers, designers, content creators, and customer service',
-          'Certification Programs: Staff receive IAAP (International Association of Accessibility Professionals) certification',
-          'Regular Workshops: Monthly accessibility workshops covering latest standards and assistive technologies'
-        );
-      }
 
       var techMeasures = [
         'Regular accessibility audits using automated and manual testing tools',
@@ -194,19 +185,9 @@
         'Integration with development workflow for continuous accessibility monitoring',
         'Monthly comprehensive accessibility audits'
       ];
-      if(enhancements.indexOf('add-testing') !== -1){
-        automatedList.push(
-          'Enhanced Testing: Use of industry-standard tools including axe-core, WAVE, Lighthouse, and Pa11y',
-          'Continuous Integration: Automated accessibility testing in CI/CD pipeline',
-          'Performance Testing: Regular testing of accessibility features under load'
-        );
-      }
 
       // Response time
       var responseTime = 'We try to respond to accessibility feedback within 2-3 business days and resolve reported issues within 5-10 business days, depending on complexity.';
-      if(enhancements.indexOf('add-timeline') !== -1){
-        responseTime += ' Enhanced Timeline: Priority issues are addressed within 24 hours, and we provide regular status updates throughout the resolution process.';
-      }
 
       // Compliance list
       var complianceStandards = [
@@ -214,13 +195,6 @@
         'Americans with Disabilities Act (ADA)',
         'EN 301 549 European Standard'
       ];
-      if(enhancements.indexOf('add-standards') !== -1){
-        complianceStandards.push(
-          'ISO/IEC 40500:2012, BITV 2.0 (Germany), RGAA 4.1 (France)',
-          'W3C WAI-ARIA 1.2, HTML5 accessibility specifications',
-          'W3C Mobile Accessibility Guidelines'
-        );
-      }
 
       // Build contact items
       var contactItems = [];
@@ -327,12 +301,13 @@
       ]);
 
       // 6. WebAbility Accessibility Widget
-      appendEl(output, 'h2', 'WebAbility Accessibility Widget');
+      var widgetTitle = brandName.trim() ? brandName.trim() + ' Accessibility Widget' : 'WebAbility Accessibility Widget';
+      appendEl(output, 'h2', widgetTitle);
       var p6 = document.createElement('p');
       p6.appendChild(document.createTextNode('This website is equipped with '));
       var widgetLink = document.createElement('a');
-      widgetLink.href = 'https://webability.io';
-      widgetLink.textContent = 'WebAbility\'s accessibility widget';
+      widgetLink.href = brandUrl.trim() || 'https://webability.io';
+      widgetLink.textContent = brandName.trim() ? brandName.trim() + '\'s accessibility widget' : 'WebAbility\'s accessibility widget';
       p6.appendChild(widgetLink);
       p6.appendChild(document.createTextNode(' to provide additional assistive features that go beyond standard web accessibility requirements:'));
       output.appendChild(p6);
@@ -501,6 +476,7 @@
       appendEl(output, 'p', 'Statement Details:');
       appendList(output, [
         'Industry: ' + (industry || 'General Business'),
+        'Language: ' + language,
         'Compliance Level: ' + standardText,
         'Next Review Date: ' + nextReviewDate
       ]);
@@ -508,8 +484,8 @@
       var poweredP = document.createElement('p');
       appendBold(poweredP, 'Powered by ');
       var poweredLink = document.createElement('a');
-      poweredLink.href = 'https://webability.io';
-      poweredLink.textContent = 'WebAbility';
+      poweredLink.href = brandUrl.trim() || 'https://webability.io';
+      poweredLink.textContent = brandName.trim() || 'WebAbility';
       var poweredStrong = document.createElement('strong');
       poweredStrong.appendChild(poweredLink);
       poweredP.appendChild(poweredStrong);

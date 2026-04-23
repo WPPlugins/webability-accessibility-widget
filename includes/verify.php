@@ -7,40 +7,37 @@ add_action('wp_ajax_webability_acwg_verify', function () {
     }
     check_ajax_referer('webability_acwg_verify_nonce', 'nonce');
 
-  $home = home_url('/');
-  $parsed = wp_parse_url($home);
-  $domain = $parsed['host'];
-  $url  = 'https://api.webability.io/get-site?url=' . rawurlencode($domain);
-  
-  $resp = wp_remote_get($url, [
-    'timeout'    => 10,
-    'user-agent' => 'WebAbility-WordPress-Plugin/1.0',
-    'headers'    => [
-      'Authorization' => 'Bearer s54OL108w3-1sU5dJEZGY-secretive',
-    ],
-  ]);
+    $home   = home_url('/');
+    $parsed = wp_parse_url($home);
+    $domain = $parsed['host'];
 
-  if (is_wp_error($resp)) {
-    wp_send_json(['ok'=>false,'msg'=>'Network error: ' . $resp->get_error_message()]);
-  }
-  
-  $code = wp_remote_retrieve_response_code($resp);
-  $body = wp_remote_retrieve_body($resp);
-  $data = json_decode($body, true);
-  
-  if ($code !== 200) {
-    wp_send_json(['ok'=>false,'msg'=>'Domain not found in your WebAbility dashboard']);
-  }
-  
-  if (json_last_error() !== JSON_ERROR_NONE) {
-    wp_send_json(['ok'=>false,'msg'=>'Invalid response from analyzer service']);
-  }
-  
-  // Check if domain verification was successful
-  $detected = isset($data['success']) && $data['success'] === true;
+    // Use the same public GraphQL query the widget uses — no auth token needed
+    $resp = wp_remote_post('https://api.webability.io/graphql', [
+        'timeout'    => 10,
+        'user-agent' => 'WebAbility-WordPress-Plugin/' . WEBABILITY_WIDGET_VERSION,
+        'headers'    => ['Content-Type' => 'application/json'],
+        'body'       => wp_json_encode([
+            'query'     => 'query validateToken($url: String!) { validateToken(url: $url) { validation } }',
+            'variables' => ['url' => $domain],
+        ]),
+    ]);
 
-  // Persist the verification result so it renders on next page load
-  update_option('webability_verified', $detected ? 1 : 0, true);
+    if (is_wp_error($resp)) {
+        wp_send_json(['ok' => false, 'msg' => 'Could not reach the verification service. Please try again later.']);
+    }
 
-  wp_send_json(['ok'=>$detected, 'raw'=>$data, 'domain'=>$domain]);
+    $code = wp_remote_retrieve_response_code($resp);
+    $body = wp_remote_retrieve_body($resp);
+    $data = json_decode($body, true);
+
+    if ($code !== 200 || json_last_error() !== JSON_ERROR_NONE) {
+        wp_send_json(['ok' => false, 'msg' => 'Domain not found in your WebAbility dashboard']);
+    }
+
+    $detected = isset($data['data']['validateToken']['validation'])
+        && $data['data']['validateToken']['validation'] === 'found';
+
+    update_option('webability_verified', $detected ? 1 : 0, true);
+
+    wp_send_json(['ok' => $detected]);
 });

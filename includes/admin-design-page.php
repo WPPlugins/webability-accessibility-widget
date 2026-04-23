@@ -60,11 +60,7 @@ function webability_acwg_render_design_page() {
                 <div class="wa-design-settings">
                     <!-- Position -->
                     <div class="wa-design-card">
-                        <h3 class="wa-design-card-title">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
-                            Position
-                        </h3>
-                        <p class="wa-design-card-desc">Choose where the widget appears on your site.</p>
+                        <h3 class="wa-design-card-title">Position</h3>
                         <div class="wa-position-grid">
                             <?php foreach ($positions as $val => $label): ?>
                             <label class="wa-position-cell <?php echo $o['position'] === $val ? 'wa-position-active' : ''; ?>">
@@ -93,10 +89,7 @@ function webability_acwg_render_design_page() {
                     <!-- Size & Language -->
                     <div class="wa-design-card wa-design-card-split">
                         <div class="wa-design-half">
-                            <h3 class="wa-design-card-title">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M16 3v4M8 3v4M16 17v4M8 17v4"/></svg>
-                                Size
-                            </h3>
+                            <h3 class="wa-design-card-title">Size</h3>
                             <div class="wa-size-options">
                                 <?php foreach ($sizes as $val => $label): ?>
                                 <label class="wa-size-option <?php echo $o['trigger_size'] === $val ? 'wa-size-active' : ''; ?>">
@@ -107,10 +100,7 @@ function webability_acwg_render_design_page() {
                             </div>
                         </div>
                         <div class="wa-design-half">
-                            <h3 class="wa-design-card-title">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                Language
-                            </h3>
+                            <h3 class="wa-design-card-title">Language</h3>
                             <select name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[language]" class="wa-select" aria-label="Widget language">
                                 <?php foreach ($languages as $val => $label): ?>
                                 <option value="<?php echo esc_attr($val); ?>" <?php selected($o['language'], $val); ?>><?php echo esc_html($label); ?></option>
@@ -121,18 +111,14 @@ function webability_acwg_render_design_page() {
 
                     <!-- Trigger Icon -->
                     <div class="wa-design-card">
-                        <h3 class="wa-design-card-title">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                            Trigger Icon
-                        </h3>
-                        <p class="wa-design-card-desc">Switch between the full widget icon, compact text badge, or hidden mode.</p>
+                        <h3 class="wa-design-card-title">Trigger Icon</h3>
                         <div class="wa-icon-type-options">
                             <?php foreach ($icon_types as $val => $label): ?>
                             <label class="wa-icon-type-option <?php echo $o['icon_type'] === $val ? 'wa-icon-type-active' : ''; ?>">
                                 <input type="radio" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[icon_type]" value="<?php echo esc_attr($val); ?>" <?php checked($o['icon_type'], $val); ?>>
                                 <span class="wa-icon-type-label"><?php echo esc_html($label); ?></span>
                                 <?php if ($val === 'm-full'): ?>
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.5"/><path d="M7.5 11h9M12 11v6M9 17l3-3 3 3"/></svg>
+                                <img src="<?php echo esc_url(WEBABILITY_WIDGET_URL . 'assets/full_widget_icon.svg'); ?>" alt="Full Widget" width="32" height="32">
                                 <?php elseif ($val === 'm-compact'): ?>
                                 <span class="wa-icon-type-badge wa-badge-compact">Site Accessibility</span>
                                 <?php else: ?>
@@ -143,17 +129,19 @@ function webability_acwg_render_design_page() {
                             </label>
                             <?php endforeach; ?>
                         </div>
+                        <div class="wa-custom-trigger-info" id="wa-custom-trigger-info" style="display:<?php echo $o['icon_type'] === 'hidden' ? 'block' : 'none'; ?>;">
+                            <h4 class="wa-design-card-title">How Custom Trigger Works</h4>
+                            <p>With custom trigger mode, no widget icon appears on your site. Instead, add this onclick to any button or element to open the widget:</p>
+                            <code class="wa-snippet">onclick="document.querySelector('.asw-menu-btn')?.click()"</code>
+                            <p class="wa-design-card-desc">Perfect for integrating with your existing navigation, help buttons, or any custom UI elements.</p>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Right: Live Preview -->
                 <div class="wa-design-preview">
                     <div class="wa-preview-card">
-                        <h3 class="wa-design-card-title">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                            Preview
-                        </h3>
-                        <p class="wa-design-card-desc">This is how the widget button will appear on your site.</p>
+                        <h3 class="wa-design-card-title">Preview</h3>
                         <div class="wa-preview-browser">
                             <div class="wa-preview-toolbar">
                                 <span class="wa-preview-dot wa-dot-red"></span>
@@ -173,7 +161,7 @@ function webability_acwg_render_design_page() {
                                     <div class="wa-preview-block wa-preview-block-md"></div>
                                 </div>
                                 <div class="wa-preview-widget-btn" id="wa-preview-btn" data-position="<?php echo esc_attr($o['position']); ?>" data-icon-type="<?php echo esc_attr($o['icon_type']); ?>">
-                                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.5"/><path d="M7.5 11h9M12 11v6M9 17l3-3 3 3"/></svg>
+                                    <img src="<?php echo esc_url(WEBABILITY_WIDGET_URL . 'assets/full_widget_icon.svg'); ?>" alt="Widget" width="44" height="44">
                                 </div>
                             </div>
                         </div>

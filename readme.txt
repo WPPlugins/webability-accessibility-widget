@@ -2,13 +2,13 @@
 Contributors: subaigwebability
 Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Easy-to-use accessibility widget that makes your website compliant with WCAG and ADA standards. Simple setup with customizable positioning.
+AI-powered accessibility widget for WCAG 2.2, ADA, Section 508, and EAA compliance. Includes accessibility profiles, text adjustments, color controls, and a built-in statement generator.
 
 == Description ==
 
@@ -109,6 +109,10 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * FIX: Add underline to statement output links
 * FIX: Extend focus-visible styles to Design and Statement tabs
 * FIX: Bump touch targets to 44px minimum (WCAG 2.5.8)
+
+= 2.3.2 =
+* Improved AI accessibility
+* Bug fixes
 
 = 2.3.0 =
 * CHORE: Remove dead code from scanner

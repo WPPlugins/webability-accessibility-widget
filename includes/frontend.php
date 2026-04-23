@@ -39,11 +39,12 @@ add_action('wp_enqueue_scripts', function () {
       $attrs = ' data-asw-lang="' . $lang . '"'
              . ' data-asw-position="' . $position . '"'
              . ' data-asw-debug="false"'
-             . ' data-asw-analyzer="false"'
+             . ' data-asw-analyzer="true"'
              . ' data-asw-offset="' . $offset . '"'
              . ' data-asw-color="' . $color . '"'
              . ' data-asw-size="' . $size . '"'
              . ' data-asw-icon-type="' . $icon_type . '"'
+             . ' data-no-optimize="1"'
              . ' defer';
 
       $tag = str_replace(' src=', $attrs . ' src=', $tag);

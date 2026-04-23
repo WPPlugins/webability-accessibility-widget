@@ -2,14 +2,15 @@
 /**
  * Plugin Name: WebAbility Accessibility Widget
  * Plugin URI: https://webability.io/
- * Description: Easy-to-use accessibility widget that makes your website compliant with WCAG and ADA standards. Simple setup with customizable positioning.
- * Version: 2.3.1
+ * Description: AI-powered accessibility widget for WCAG 2.2, ADA, Section 508, and EAA compliance. Includes accessibility profiles, text adjustments, color controls, and a built-in statement generator.
+ * Version: 2.3.2
  * Author: WebAbility.io
+ * Author URI: https://webability.io/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: webability-accessibility-widget
  * Requires at least: 5.8
- * Tested up to: 6.8
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  */
 
@@ -52,6 +53,7 @@ function webability_acwg_activate() {
     if (!get_option(WEBABILITY_ACWG_OPT_KEY)) {
         add_option(WEBABILITY_ACWG_OPT_KEY, webability_acwg_defaults());
     }
+
 
     // Clear any cached data
     if (function_exists('wp_cache_flush')) {
