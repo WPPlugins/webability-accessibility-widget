@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,13 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.3.3 =
+* FIX: Trigger Size dropdown (small / medium / large) now actually resizes the launcher icon — was a silent no-op in 2.3.x because the size selection wasn't being projected into the widget's icon-type attribute. Reported by a customer on a German keratoconus-specialist site.
+
+= 2.3.2 =
+* Improved AI accessibility
+* Bug fixes
+
 = 2.3.1 =
 * FIX: Resolve all WCAG AA violations across admin tabs (axe-core 4.9.1 clean)
 * FIX: Add aria-labels to color swatches, color picker, language select
@@ -109,10 +116,6 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * FIX: Add underline to statement output links
 * FIX: Extend focus-visible styles to Design and Statement tabs
 * FIX: Bump touch targets to 44px minimum (WCAG 2.5.8)
-
-= 2.3.2 =
-* Improved AI accessibility
-* Bug fixes
 
 = 2.3.0 =
 * CHORE: Remove dead code from scanner
@@ -150,6 +153,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.3.3 =
+Fix: Trigger Size dropdown (small / medium / large) now correctly resizes the launcher icon. Update to make the size setting work.
 
 = 2.3.1 =
 Fix: All admin tabs now pass WCAG AA (axe-core clean). Improved touch targets, focus indicators, color contrast, and form labels.
