@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,10 @@ Yes, there's an option to exclude the widget from appearing for logged-in users 
 Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
 
 == Changelog ==
+
+= 2.3.4 =
+* Widget is now enabled by default on fresh installs — activating the plugin shows the widget immediately, no settings visit required
+* Existing installs keep their saved Widget Status setting
 
 = 2.3.3 =
 * FIX: Trigger Size dropdown (small / medium / large) now actually resizes the launcher icon — was a silent no-op in 2.3.x because the size selection wasn't being projected into the widget's icon-type attribute. Reported by a customer on a German keratoconus-specialist site.

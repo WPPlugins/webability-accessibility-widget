@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) exit;
 
 function webability_acwg_defaults() {
   return [
-    'enabled'        => 0,
+    'enabled'        => 1,
     'position'       => 'bottom-right',
     'offset_x'       => 15,
     'offset_y'       => 15,

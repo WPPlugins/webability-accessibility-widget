@@ -3,7 +3,7 @@
  * Plugin Name: WebAbility Accessibility Widget
  * Plugin URI: https://webability.io/
  * Description: AI-powered accessibility widget for WCAG 2.2, ADA, Section 508, and EAA compliance. Includes accessibility profiles, text adjustments, color controls, and a built-in statement generator.
- * Version: 2.3.3
+ * Version: 2.3.4
  * Author: WebAbility.io
  * Author URI: https://webability.io/
  * License: GPLv2 or later
