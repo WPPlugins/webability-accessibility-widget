@@ -53,7 +53,6 @@ function webability_acwg_render_design_page() {
         <form method="post" action="options.php" id="wa-design-form">
             <?php settings_fields('webability_settings'); ?>
             <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[enabled]" value="<?php echo esc_attr($o['enabled']); ?>">
-            <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[exclude_logged]" value="<?php echo esc_attr($o['exclude_logged']); ?>">
 
             <div class="wa-design-grid">
                 <!-- Left: Settings -->

@@ -93,13 +93,6 @@ function webability_acwg_render_admin_page() {
                   </span>
                   <span class="wa-toggle-text"><?php echo $o['enabled'] ? 'Widget is <strong>active</strong>' : 'Widget is <strong>disabled</strong>'; ?></span>
                 </label>
-                <label class="wa-toggle-row" style="margin-top: 8px;">
-                  <span class="wa-toggle-switch">
-                    <input type="checkbox" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[exclude_logged]" value="1" <?php checked(1, $o['exclude_logged']); ?>>
-                    <span class="wa-toggle-slider"></span>
-                  </span>
-                  <span class="wa-toggle-text">Hide for logged-in / admin users</span>
-                </label>
               </div>
 
               <button type="submit" class="button button-primary wa-btn-save-settings">Save Settings</button>

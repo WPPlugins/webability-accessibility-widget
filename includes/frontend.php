@@ -11,7 +11,6 @@ add_action('wp_enqueue_scripts', function () {
 
   $o = webability_acwg_get_options();
   if (empty($o['enabled'])) return;
-  if (!empty($o['exclude_logged']) && is_user_logged_in()) return;
   if (function_exists('is_amp_endpoint') && is_amp_endpoint()) return;
 
   // Enqueue WebAbility script with user settings

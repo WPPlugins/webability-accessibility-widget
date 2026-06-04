@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Yes, there's an option to exclude the widget from appearing for logged-in users 
 Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
 
 == Changelog ==
+
+= 2.3.5 =
+* Removed the "Hide for logged-in / admin users" option — it hid the widget from ALL logged-in users (including logged-in customers on WooCommerce shops), undermining accessibility for the people who need it at checkout. The widget now always shows for everyone.
 
 = 2.3.4 =
 * Widget is now enabled by default on fresh installs — activating the plugin shows the widget immediately, no settings visit required

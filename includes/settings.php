@@ -7,7 +7,6 @@ function webability_acwg_defaults() {
     'position'       => 'bottom-right',
     'offset_x'       => 15,
     'offset_y'       => 15,
-    'exclude_logged' => 1,
     'language'       => 'en',
     'trigger_size'   => 'medium',
     'widget_color'   => '#2563eb',
@@ -58,17 +57,12 @@ add_action('admin_init', function () {
     echo '<p class="description">'.esc_html__('Adjust the widget position by pixels. Use negative values to move left/up, positive to move right/down.','webability-accessibility-widget').'</p>';
   }, 'webability', 'wa_main');
 
-  add_settings_field('wa_exclude', __('Hide for logged-in users','webability-accessibility-widget'), function () {
-    $o = webability_acwg_get_options();
-    echo '<label><input type="checkbox" name="'.esc_attr(WEBABILITY_ACWG_OPT_KEY).'[exclude_logged]" value="1" '.checked(1,$o['exclude_logged'],false).' /> '.esc_html__('Don\'t load on admin/logged-in views','webability-accessibility-widget').'</label>';
-  }, 'webability', 'wa_main');
 });
 
 function wa_sanitize($in) {
   $out = webability_acwg_defaults();
 
   $out['enabled']        = !empty($in['enabled']) ? 1 : 0;
-  $out['exclude_logged'] = !empty($in['exclude_logged']) ? 1 : 0;
 
   // Validate position
   $valid_positions = ['bottom-right', 'bottom-left', 'top-right', 'top-left', 'center-right', 'center-left'];
