@@ -30,6 +30,10 @@ add_action('admin_enqueue_scripts', function($hook){
     'ajax' => admin_url('admin-ajax.php'),
     'nonce' => wp_create_nonce('webability_acwg_verify_nonce'),
     'verified' => (int) get_option('webability_verified', 0),
+    // Diagnostic reporting config (GlitchTip). Public ingest key only; no PII.
+    'report' => function_exists('webability_acwg_reporter_config') ? webability_acwg_reporter_config() : ['enabled' => false],
+    'site_host' => wp_parse_url(home_url(), PHP_URL_HOST),
+    'plugin_version' => WEBABILITY_WIDGET_VERSION,
   ]);
   // Scanner JS disabled for now
   // wp_enqueue_script('webability-acwg-scanner', plugins_url('../wa-admin-scanner.js', __FILE__), [], WEBABILITY_WIDGET_VERSION, true);

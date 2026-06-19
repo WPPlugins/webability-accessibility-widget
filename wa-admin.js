@@ -514,6 +514,36 @@
       if(box){ box.style.display = 'none'; box.textContent = ''; }
     }
 
+    // Report a statement-save failure to GlitchTip so we see these fleet-wide
+    // instead of waiting for a customer to report them. NO statement content or
+    // PII is sent — only a failure type, HTTP status, and a short response snippet.
+    function waReportSaveFailure(failureType, detail){
+      try {
+        var cfg = (window.WEBABILITY_ACWG_VERIFY && WEBABILITY_ACWG_VERIFY.report) || {};
+        if(!cfg.enabled || !cfg.url){ return; }
+        var hex = '0123456789abcdef', eid = '';
+        for(var i=0;i<32;i++){ eid += hex[(Math.random()*16)|0]; }
+        var body = {
+          event_id: eid,
+          timestamp: new Date().toISOString(),
+          platform: 'javascript',
+          level: 'warning',
+          logger: 'webability-wp-plugin',
+          release: cfg.release,
+          message: 'statement_save_failed: ' + failureType,
+          tags: {
+            plugin_version: WEBABILITY_ACWG_VERIFY.plugin_version,
+            site_host: WEBABILITY_ACWG_VERIFY.site_host,
+            wp_failure_type: failureType,
+            http_status: detail && typeof detail.status !== 'undefined' ? String(detail.status) : 'n/a'
+          },
+          extra: detail || {}
+        };
+        fetch(cfg.url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive:true })
+          .catch(function(){ /* reporting must never throw */ });
+      } catch(e){ /* never break the UI over reporting */ }
+    }
+
     // Publish as Page
     var saveBtn = document.getElementById('wa-save-stmt');
     if(saveBtn){
@@ -557,23 +587,28 @@
             saveBtn.disabled = false;
             saveBtn.textContent = 'Publish as Page';
 
-            var msg;
+            var msg, failureType;
             if(res.j && res.j.data && res.j.data.msg){
               msg = res.j.data.msg;                                  // real server reason (incl. expired-nonce JSON)
+              failureType = (res.j.data.code === 'bad_nonce') ? 'bad_nonce' : 'server_error';
             } else if(res.raw === '-1' || res.raw === '0'){
               // admin-ajax died without our JSON \u2014 typically an invalid/expired nonce.
               msg = 'Your session expired \u2014 please reload this page and try again.';
+              failureType = 'admin_ajax_dead';
             } else {
               // Non-JSON body (e.g. a security plugin / WAF / host firewall HTML
               // error page). A raw 403 lands here too \u2014 reloading won't help.
               msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
+              failureType = 'http_' + res.status;
             }
             waShowStmtMsg(msg, true);
+            waReportSaveFailure(failureType, { status: res.status, snippet: (res.raw || '').slice(0, 300) });
           })
           .catch(function(err){
             saveBtn.disabled = false;
             saveBtn.textContent = 'Publish as Page';
             waShowStmtMsg('Could not reach the server: ' + ((err && err.message) ? err.message : 'network error') + '. Check any security/firewall plugin and try again.', true);
+            waReportSaveFailure('network_error', { error: (err && err.message) ? err.message : 'network error' });
           });
       });
     }

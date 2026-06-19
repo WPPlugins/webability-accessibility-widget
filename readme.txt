@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.6
+Stable tag: 2.3.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Changelog ==
 
+= 2.3.7 =
+* NEW: Anonymous error diagnostics — when the Accessibility Statement fails to save, the plugin reports the failure type (e.g. expired session, security/cache plugin blocking the request) to WebAbility so we can fix issues proactively. No statement content or personal data is sent. Disable with the WEBABILITY_ACWG_DISABLE_REPORTING constant or the webability_acwg_error_reporting_enabled filter.
+
 = 2.3.6 =
 * FIX: "Publish as Page" on the Accessibility Statement now shows the real reason a save failed (expired session, or a security/firewall plugin blocking the request) instead of a generic "Error saving"
 * FIX: Expired security token on statement save now returns a clear "session expired — please reload" message
@@ -190,4 +193,6 @@ Contact the Webability support team at support@webability.io
 
 == Privacy Policy ==
 
-This plugin does not collect any personal data. The WebAbility widget respects user privacy and operates in compliance with GDPR and other privacy regulations.
+The WebAbility widget respects user privacy and operates in compliance with GDPR and other privacy regulations. It does not collect personal data from your site visitors.
+
+External service — error diagnostics: When the Accessibility Statement fails to save in wp-admin, the plugin sends an anonymous diagnostic report to WebAbility's error-tracking service (GlitchTip, self-hosted at server.techywebsolutions.com) so we can detect and fix problems proactively. The report contains only: the failure type, the HTTP status, a short snippet of the server response, your site's domain, and the plugin/WordPress/PHP versions. It never includes your statement content, login details, nonces, or any site-visitor data. This runs only in the admin area, only on a save failure. To disable it, define `WEBABILITY_ACWG_DISABLE_REPORTING` as true in wp-config.php, or use the `webability_acwg_error_reporting_enabled` filter.

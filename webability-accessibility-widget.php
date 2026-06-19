@@ -3,7 +3,7 @@
  * Plugin Name: WebAbility Accessibility Widget
  * Plugin URI: https://webability.io/
  * Description: AI-powered accessibility widget for WCAG 2.2, ADA, Section 508, and EAA compliance. Includes accessibility profiles, text adjustments, color controls, and a built-in statement generator.
- * Version: 2.3.6
+ * Version: 2.3.7
  * Author: WebAbility.io
  * Author URI: https://webability.io/
  * License: GPLv2 or later
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin version constant
-define('WEBABILITY_WIDGET_VERSION', '2.3.6');
+define('WEBABILITY_WIDGET_VERSION', '2.3.7');
 
 // Define plugin paths
 define('WEBABILITY_WIDGET_PATH', plugin_dir_path(__FILE__));
@@ -29,6 +29,7 @@ define('WEBABILITY_WIDGET_URL', plugin_dir_url(__FILE__));
 define('WEBABILITY_ACWG_OPT_KEY', 'webability_options');
 
 // Load plugin files
+require_once WEBABILITY_WIDGET_PATH . 'includes/error-reporter.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/settings.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/admin-page.php';
 require_once WEBABILITY_WIDGET_PATH . 'includes/frontend.php';

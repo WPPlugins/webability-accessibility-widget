@@ -7,6 +7,9 @@ add_action('wp_ajax_webability_acwg_save_statement', function () {
         wp_send_json_error(['msg' => 'forbidden'], 403);
     }
     if (!check_ajax_referer('webability_acwg_verify_nonce', 'nonce', false)) {
+        if (function_exists('webability_acwg_report')) {
+            webability_acwg_report('statement_save_failed: bad_nonce', 'warning', ['reason' => 'bad_nonce']);
+        }
         wp_send_json_error(['msg' => 'Your session expired. Please reload this page and try again.', 'code' => 'bad_nonce'], 403);
     }
 
@@ -43,6 +46,14 @@ add_action('wp_ajax_webability_acwg_save_statement', function () {
     }
 
     if (is_wp_error($result)) {
+        if (function_exists('webability_acwg_report')) {
+            webability_acwg_report('statement_save_failed: wp_error', 'error', [
+                'reason'     => 'wp_insert_or_update_post',
+                'wp_error'   => $result->get_error_code(),
+                'error_msg'  => $result->get_error_message(),
+                'was_update' => $page_exists,
+            ]);
+        }
         wp_send_json_error(['msg' => $result->get_error_message()]);
     }
 
