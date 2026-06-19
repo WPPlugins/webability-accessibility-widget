@@ -6,7 +6,9 @@ add_action('wp_ajax_webability_acwg_save_statement', function () {
     if (!current_user_can('manage_options')) {
         wp_send_json_error(['msg' => 'forbidden'], 403);
     }
-    check_ajax_referer('webability_acwg_verify_nonce', 'nonce');
+    if (!check_ajax_referer('webability_acwg_verify_nonce', 'nonce', false)) {
+        wp_send_json_error(['msg' => 'Your session expired. Please reload this page and try again.', 'code' => 'bad_nonce'], 403);
+    }
 
     $statement = isset($_POST['statement']) ? wp_kses_post(wp_unslash($_POST['statement'])) : '';
     if (empty($statement)) {
@@ -16,9 +18,11 @@ add_action('wp_ajax_webability_acwg_save_statement', function () {
     // Save to option for preview persistence
     update_option('webability_acwg_statement', $statement);
 
-    // Check if we already have a statement page
+    // Check if we already have a statement page (treat a trashed page as missing
+    // so we create a fresh one instead of failing to update a deleted post).
     $page_id = get_option('webability_acwg_statement_page_id', 0);
-    $page_exists = $page_id && get_post_status($page_id);
+    $page_status = $page_id ? get_post_status($page_id) : false;
+    $page_exists = $page_status && $page_status !== 'trash';
 
     $page_data = [
         'post_title'   => 'Accessibility Statement',
@@ -160,6 +164,7 @@ function webability_acwg_render_statement_page() {
                         <button type="button" id="wa-copy-stmt" class="button">Copy</button>
                         <button type="button" id="wa-download-stmt" class="button">Download</button>
                     </div>
+                    <div id="wa-stmt-msg" class="wa-stmt-msg" role="alert" style="display:none;"></div>
                 </div>
             </div>
         </div>

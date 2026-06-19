@@ -500,6 +500,20 @@
       if(formatTabs) formatTabs.style.display = 'flex';
     });
 
+    // Show a full, readable error/notice near the statement actions. The button
+    // label truncates, so the real reason must live in its own element.
+    function waShowStmtMsg(text, isError){
+      var box = document.getElementById('wa-stmt-msg');
+      if(!box){ return; }
+      box.textContent = text;
+      box.className = 'wa-stmt-msg ' + (isError ? 'wa-stmt-msg-error' : 'wa-stmt-msg-ok');
+      box.style.display = 'block';
+    }
+    function waClearStmtMsg(){
+      var box = document.getElementById('wa-stmt-msg');
+      if(box){ box.style.display = 'none'; box.textContent = ''; }
+    }
+
     // Publish as Page
     var saveBtn = document.getElementById('wa-save-stmt');
     if(saveBtn){
@@ -507,6 +521,7 @@
         var output = document.getElementById('wa-stmt-output');
         if(!output.querySelector('h2')) return;
 
+        waClearStmtMsg();
         saveBtn.disabled = true;
         saveBtn.textContent = 'Publishing\u2026';
 
@@ -516,25 +531,49 @@
         fd.append('statement', output.innerHTML);
 
         fetch(WEBABILITY_ACWG_VERIFY.ajax, { method:'POST', body: fd, credentials:'same-origin' })
-          .then(function(r){ return r.json(); })
-          .then(function(j){
-            if(j.success){
+          .then(function(r){
+            // Read as text first so a non-JSON response (WAF/security-plugin HTML
+            // error page, or admin-ajax "-1"/"0") doesn't get swallowed by .catch.
+            return r.text().then(function(t){
+              var j = null;
+              try { j = JSON.parse(t); } catch(e){ /* non-JSON body */ }
+              return { ok: r.ok, status: r.status, j: j, raw: t };
+            });
+          })
+          .then(function(res){
+            if(res.j && res.j.success){
               saveBtn.textContent = 'Published!';
-              if(j.data && j.data.url){
+              waShowStmtMsg('Statement published as a page.', false);
+              if(res.j.data && res.j.data.url){
                 setTimeout(function(){
                   saveBtn.textContent = 'View Page';
                   saveBtn.disabled = false;
-                  saveBtn.onclick = function(){ window.open(j.data.url, '_blank'); };
+                  saveBtn.onclick = function(){ window.open(res.j.data.url, '_blank'); };
                 }, 1500);
               }
-            } else {
-              saveBtn.textContent = 'Error saving';
-              saveBtn.disabled = false;
+              return;
             }
-          })
-          .catch(function(){
-            saveBtn.textContent = 'Error saving';
+
             saveBtn.disabled = false;
+            saveBtn.textContent = 'Publish as Page';
+
+            var msg;
+            if(res.j && res.j.data && res.j.data.msg){
+              msg = res.j.data.msg;                                  // real server reason (incl. expired-nonce JSON)
+            } else if(res.raw === '-1' || res.raw === '0'){
+              // admin-ajax died without our JSON \u2014 typically an invalid/expired nonce.
+              msg = 'Your session expired \u2014 please reload this page and try again.';
+            } else {
+              // Non-JSON body (e.g. a security plugin / WAF / host firewall HTML
+              // error page). A raw 403 lands here too \u2014 reloading won't help.
+              msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
+            }
+            waShowStmtMsg(msg, true);
+          })
+          .catch(function(err){
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Publish as Page';
+            waShowStmtMsg('Could not reach the server: ' + ((err && err.message) ? err.message : 'network error') + '. Check any security/firewall plugin and try again.', true);
           });
       });
     }

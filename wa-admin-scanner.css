@@ -1243,6 +1243,17 @@
 .wa-stmt-empty p { margin: 12px 0 0; font-size: 15px; color: #6b7280; font-weight: 500; }
 .wa-stmt-hint { font-size: 13px !important; color: #9ca3af !important; font-weight: 400 !important; }
 
+.wa-stmt-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+}
+.wa-stmt-msg-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.wa-stmt-msg-ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
 /* Statement action buttons */
 .wa-stmt-actions {
     display: flex;
