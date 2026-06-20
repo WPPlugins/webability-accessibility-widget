@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.7
+Stable tag: 2.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Yes, there's an option to exclude the widget from appearing for logged-in users 
 Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
 
 == Changelog ==
+
+= 2.3.8 =
+* FIX: "Publish as Page" on the Accessibility Statement now recovers automatically from an expired/cached security token. Previously, sites with a caching or security plugin could serve a stale token and the save kept failing even after reloading; the plugin now fetches a fresh token and retries the save once, transparently. Reported via fleet diagnostics (statement_save_failed: bad_nonce).
 
 = 2.3.7 =
 * NEW: Anonymous error diagnostics — when the Accessibility Statement fails to save, the plugin reports the failure type (e.g. expired session, security/cache plugin blocking the request) to WebAbility so we can fix issues proactively. No statement content or personal data is sent. Disable with the WEBABILITY_ACWG_DISABLE_REPORTING constant or the webability_acwg_error_reporting_enabled filter.

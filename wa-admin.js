@@ -547,7 +547,48 @@
     // Publish as Page
     var saveBtn = document.getElementById('wa-save-stmt');
     if(saveBtn){
-      saveBtn.addEventListener('click', function(){
+      // Pull a fresh nonce from admin-ajax.php (which is never page-cached) so a
+      // stale/expired nonce \u2014 the common cause of statement_save_failed: bad_nonce
+      // when a caching plugin serves the admin page stale \u2014 can be healed without
+      // a manual reload (reloading a cached page just returns the same dead nonce).
+      // Resolves to the new nonce string, or null on failure.
+      function waRefreshNonce(){
+        var fd = new FormData();
+        fd.append('action', 'webability_acwg_refresh_nonce');
+        return fetch(WEBABILITY_ACWG_VERIFY.ajax, { method:'POST', body: fd, credentials:'same-origin' })
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if(j && j.success && j.data && j.data.nonce){
+              WEBABILITY_ACWG_VERIFY.nonce = j.data.nonce;
+              return j.data.nonce;
+            }
+            return null;
+          })
+          .catch(function(){ return null; });
+      }
+
+      function waShowSaveError(res){
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Publish as Page';
+        var msg, failureType;
+        if(res.j && res.j.data && res.j.data.msg){
+          msg = res.j.data.msg;                                  // real server reason (incl. expired-nonce JSON)
+          failureType = (res.j.data.code === 'bad_nonce') ? 'bad_nonce' : 'server_error';
+        } else if(res.raw === '-1' || res.raw === '0'){
+          // admin-ajax died without our JSON \u2014 typically an invalid/expired nonce.
+          msg = 'Your session expired \u2014 please reload this page and try again.';
+          failureType = 'admin_ajax_dead';
+        } else {
+          // Non-JSON body (e.g. a security plugin / WAF / host firewall HTML
+          // error page). A raw 403 lands here too \u2014 reloading won't help.
+          msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
+          failureType = 'http_' + res.status;
+        }
+        waShowStmtMsg(msg, true);
+        waReportSaveFailure(failureType, { status: res.status, snippet: (res.raw || '').slice(0, 300) });
+      }
+
+      function waPerformSave(isRetry){
         var output = document.getElementById('wa-stmt-output');
         if(!output.querySelector('h2')) return;
 
@@ -584,25 +625,22 @@
               return;
             }
 
-            saveBtn.disabled = false;
-            saveBtn.textContent = 'Publish as Page';
+            // A stale/expired nonce reports as our JSON {code:'bad_nonce'} (403)
+            // or, if admin-ajax rejected it before our handler, a raw "-1"/"0".
+            var isNonceFailure =
+              (res.j && res.j.data && res.j.data.code === 'bad_nonce') ||
+              res.raw === '-1' || res.raw === '0';
 
-            var msg, failureType;
-            if(res.j && res.j.data && res.j.data.msg){
-              msg = res.j.data.msg;                                  // real server reason (incl. expired-nonce JSON)
-              failureType = (res.j.data.code === 'bad_nonce') ? 'bad_nonce' : 'server_error';
-            } else if(res.raw === '-1' || res.raw === '0'){
-              // admin-ajax died without our JSON \u2014 typically an invalid/expired nonce.
-              msg = 'Your session expired \u2014 please reload this page and try again.';
-              failureType = 'admin_ajax_dead';
-            } else {
-              // Non-JSON body (e.g. a security plugin / WAF / host firewall HTML
-              // error page). A raw 403 lands here too \u2014 reloading won't help.
-              msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
-              failureType = 'http_' + res.status;
+            // First nonce failure: silently mint a fresh nonce and retry once.
+            if(isNonceFailure && !isRetry){
+              waRefreshNonce().then(function(fresh){
+                if(fresh){ waPerformSave(true); }
+                else { waShowSaveError(res); }   // couldn't refresh \u2014 surface original error
+              });
+              return;
             }
-            waShowStmtMsg(msg, true);
-            waReportSaveFailure(failureType, { status: res.status, snippet: (res.raw || '').slice(0, 300) });
+
+            waShowSaveError(res);
           })
           .catch(function(err){
             saveBtn.disabled = false;
@@ -610,7 +648,9 @@
             waShowStmtMsg('Could not reach the server: ' + ((err && err.message) ? err.message : 'network error') + '. Check any security/firewall plugin and try again.', true);
             waReportSaveFailure('network_error', { error: (err && err.message) ? err.message : 'network error' });
           });
-      });
+      }
+
+      saveBtn.addEventListener('click', function(){ waPerformSave(false); });
     }
 
     // Copy button

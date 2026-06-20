@@ -1,6 +1,24 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+// AJAX: Mint a fresh nonce for the statement save.
+//
+// WP nonces expire (12-24h) and are bound to the session token. The common
+// failure (see GlitchTip statement_save_failed: bad_nonce) is a caching plugin
+// serving the admin page — and its inlined nonce — stale, so the printed nonce
+// is already dead by the time the user clicks "Publish as Page", and reloading
+// the (still-cached) page doesn't help. admin-ajax.php is never page-cached, so
+// it can always hand back a valid nonce; the client calls this and retries the
+// save once. Gated by login (wp_ajax_) + manage_options and read-only, so it
+// needs no nonce of its own (same-origin policy keeps the response unreadable to
+// a cross-site attacker — the standard WP nonce-refresh pattern).
+add_action('wp_ajax_webability_acwg_refresh_nonce', function () {
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(['msg' => 'forbidden'], 403);
+    }
+    wp_send_json_success(['nonce' => wp_create_nonce('webability_acwg_verify_nonce')]);
+});
+
 // AJAX: Save statement as a WordPress page
 add_action('wp_ajax_webability_acwg_save_statement', function () {
     if (!current_user_can('manage_options')) {
