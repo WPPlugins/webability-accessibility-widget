@@ -579,13 +579,24 @@
           msg = 'Your session expired \u2014 please reload this page and try again.';
           failureType = 'admin_ajax_dead';
         } else {
-          // Non-JSON body (e.g. a security plugin / WAF / host firewall HTML
-          // error page). A raw 403 lands here too \u2014 reloading won't help.
-          msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
-          failureType = 'http_' + res.status;
+          // Non-JSON body: something in FRONT of WordPress answered (host
+          // firewall / ModSecurity / security-plugin error page) \u2014 reloading
+          // won't help, and neither will pausing a WP caching plugin.
+          var pageTitle = '';
+          var tm = /<title[^>]*>([^<]{1,120})<\/title>/i.exec(res.raw || '');
+          if(tm){ pageTitle = tm[1].trim(); }
+          if(res.status === 401 || res.status === 403 || res.status === 406 || res.status === 419){
+            failureType = 'waf_blocked';
+            msg = 'Save blocked by your hosting firewall (HTTP ' + res.status +
+              (pageTitle ? ' \u2014 \u201c' + pageTitle + '\u201d' : '') +
+              '). The request never reached WordPress. Ask your hosting provider to allow saves to admin-ajax.php from wp-admin (often a ModSecurity/WAF rule), or temporarily pause your security plugin, then try again.';
+          } else {
+            failureType = 'http_' + res.status;
+            msg = 'Save failed (HTTP ' + res.status + '). A security or caching plugin may be blocking the request \u2014 try pausing it and saving again.';
+          }
         }
         waShowStmtMsg(msg, true);
-        waReportSaveFailure(failureType, { status: res.status, snippet: (res.raw || '').slice(0, 300) });
+        waReportSaveFailure(failureType, { status: res.status, snippet: (res.raw || '').slice(0, 300), server_title: (typeof pageTitle !== 'undefined' && pageTitle) ? pageTitle : 'n/a' });
       }
 
       function waPerformSave(isRetry){
@@ -599,7 +610,17 @@
         var fd = new FormData();
         fd.append('action', 'webability_acwg_save_statement');
         fd.append('nonce', WEBABILITY_ACWG_VERIFY.nonce);
-        fd.append('statement', output.innerHTML);
+        // Base64 the HTML so host firewalls (ModSecurity / LiteSpeed WAF) don't
+        // false-positive on raw markup in the POST body and 403 the request
+        // before WordPress even runs (GlitchTip statement_save_failed: http_403
+        // — the stored 403 body is the LiteSpeed default error page, i.e. the
+        // block happens in front of WP). Transport encoding only: the server
+        // decodes and applies the exact same wp_kses_post sanitization.
+        try {
+          fd.append('statement_b64', btoa(unescape(encodeURIComponent(output.innerHTML))));
+        } catch(e) {
+          fd.append('statement', output.innerHTML); // encoding failed — legacy raw field
+        }
 
         fetch(WEBABILITY_ACWG_VERIFY.ajax, { method:'POST', body: fd, credentials:'same-origin' })
           .then(function(r){

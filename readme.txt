@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.8
+Stable tag: 2.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Yes, there's an option to exclude the widget from appearing for logged-in users 
 Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
 
 == Changelog ==
+
+= 2.3.9 =
+* FIX: "Publish as Page" no longer gets blocked by hosting firewalls (ModSecurity/WAF). Some hosts inspected the save request, saw raw HTML in it, and rejected it with a 403 error before it ever reached WordPress. The statement is now sent in an encoded envelope (with identical WordPress-side sanitization), and if a firewall still blocks the save, the error message now names the firewall page and tells you exactly what to ask your host. Reported via fleet diagnostics (statement_save_failed: http_403).
 
 = 2.3.8 =
 * FIX: "Publish as Page" on the Accessibility Statement now recovers automatically from an expired/cached security token. Previously, sites with a caching or security plugin could serve a stale token and the save kept failing even after reloading; the plugin now fetches a fresh token and retries the save once, transparently. Reported via fleet diagnostics (statement_save_failed: bad_nonce).

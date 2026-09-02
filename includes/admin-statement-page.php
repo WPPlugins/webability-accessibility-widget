@@ -31,7 +31,22 @@ add_action('wp_ajax_webability_acwg_save_statement', function () {
         wp_send_json_error(['msg' => 'Your session expired. Please reload this page and try again.', 'code' => 'bad_nonce'], 403);
     }
 
-    $statement = isset($_POST['statement']) ? wp_kses_post(wp_unslash($_POST['statement'])) : '';
+    // Prefer the base64-wrapped field (statement_b64). This is TRANSPORT
+    // encoding only — the nonce + capability gates above and the wp_kses_post
+    // sanitization below are identical for both fields. Raw HTML in the POST
+    // body trips ModSecurity/host-WAF rules on some hosts, which answer with
+    // their own 403 error page before WordPress runs (GlitchTip
+    // WORDPRESS-PLUGIN-3, statement_save_failed: http_403 — LiteSpeed 403 page
+    // on a Hostinger site), so the client base64s the payload.
+    $statement = '';
+    if (isset($_POST['statement_b64'])) {
+        $decoded = base64_decode(wp_unslash($_POST['statement_b64']), true);
+        if ($decoded !== false) {
+            $statement = wp_kses_post($decoded);
+        }
+    } elseif (isset($_POST['statement'])) {
+        $statement = wp_kses_post(wp_unslash($_POST['statement']));
+    }
     if (empty($statement)) {
         wp_send_json_error(['msg' => 'Empty statement']);
     }
