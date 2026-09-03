@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.9
+Stable tag: 2.3.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,7 +99,19 @@ Yes, there's an option to exclude the widget from appearing for logged-in users 
 
 Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
 
+== Screenshots ==
+
+1. Create your free WebAbility.io account.
+2. Add your domain and start a free trial from the WebAbility dashboard.
+3. The accessibility widget on your site: language, profiles, content and color adjustments.
+4. The WebAbility widget in place on a page.
+5. Widget Design tab in WordPress: position, size, language, trigger icon and the Load timing option.
+
 == Changelog ==
+
+= 2.3.10 =
+* NEW: "Load timing" option on the Widget Design tab. Choose Immediate (default, unchanged output), After the page is idle, or On first interaction. The lazy options add data-asw-init to the widget script tag and reduce the widget's share of your page load score; they delay the accessibility fixes by the same amount. Custom Trigger mode always loads immediately.
+* FIX: The Widget Design tab no longer resets a saved Compact Widget or Custom Trigger icon to Full Widget when the page is opened and saved again. The icon-type check ran before its list of valid values was defined, so every stored value looked invalid.
 
 = 2.3.9 =
 * FIX: "Publish as Page" no longer gets blocked by hosting firewalls (ModSecurity/WAF). Some hosts inspected the save request, saw raw HTML in it, and rejected it with a 403 error before it ever reached WordPress. The statement is now sent in an encoded envelope (with identical WordPress-side sanitization), and if a firewall still blocks the save, the error message now names the firewall page and tells you exactly what to ask your host. Reported via fleet diagnostics (statement_save_failed: http_403).

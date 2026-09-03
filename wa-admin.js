@@ -50,25 +50,28 @@
 
       var iconType = designForm.querySelector('input[name$="[icon_type]"]:checked');
       var triggerInfo = document.getElementById('wa-custom-trigger-info');
+      var initModeNote = document.getElementById('wa-init-mode-note');
+      var initModeInputs = designForm.querySelectorAll('input[name$="[init_mode]"]');
       if(iconType && previewBtn){
         previewBtn.setAttribute('data-icon-type', iconType.value);
-        if(iconType.value === 'hidden'){
-          previewBtn.style.display = 'none';
-          if(triggerInfo) triggerInfo.style.display = 'block';
-        } else {
-          previewBtn.style.display = '';
-          if(triggerInfo) triggerInfo.style.display = 'none';
-        }
+        var isCustomTrigger = iconType.value === 'hidden';
+        previewBtn.style.display = isCustomTrigger ? 'none' : '';
+        if(triggerInfo) triggerInfo.style.display = isCustomTrigger ? 'block' : 'none';
+        // Custom trigger always loads immediately: the button that opens the
+        // widget does not exist before init. Mirrors the dashboard Install tab.
+        if(initModeNote) initModeNote.style.display = isCustomTrigger ? 'block' : 'none';
+        initModeInputs.forEach(function(input){ input.disabled = isCustomTrigger; });
       }
     }
 
     designForm.querySelectorAll('input[type="radio"]').forEach(function(input){
       input.addEventListener('change', function(){
-        var group = this.closest('.wa-position-grid, .wa-color-swatches, .wa-size-options, .wa-icon-type-options');
+        var group = this.closest('.wa-position-grid, .wa-color-swatches, .wa-size-options, .wa-icon-type-options, .wa-init-mode-options');
         if(group){
           var activeClass = group.classList.contains('wa-position-grid') ? 'wa-position-active'
             : group.classList.contains('wa-color-swatches') ? 'wa-color-active'
             : group.classList.contains('wa-icon-type-options') ? 'wa-icon-type-active'
+            : group.classList.contains('wa-init-mode-options') ? 'wa-init-mode-active'
             : 'wa-size-active';
           group.querySelectorAll('label').forEach(function(l){ l.classList.remove(activeClass); });
           this.closest('label').classList.add(activeClass);

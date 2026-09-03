@@ -78,6 +78,7 @@ function webability_acwg_render_admin_page() {
           <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[trigger_size]" value="<?php echo esc_attr($o['trigger_size']); ?>">
           <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[widget_color]" value="<?php echo esc_attr($o['widget_color']); ?>">
           <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[icon_type]" value="<?php echo esc_attr($o['icon_type']); ?>">
+          <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[init_mode]" value="<?php echo esc_attr(webability_acwg_sanitize_init_mode($o['init_mode'])); ?>">
 
           <div class="wa-settings-grid">
             <!-- Left: Settings Cards -->

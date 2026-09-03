@@ -1676,6 +1676,38 @@
     border-color: #003d99;
 }
 
+/* ── Load timing options ── */
+.wa-init-mode-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.wa-init-mode-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+}
+.wa-init-mode-option:hover { border-color: #93c5fd; }
+.wa-init-mode-option:focus-within { outline: 2px solid #0052CC; outline-offset: 2px; }
+.wa-init-mode-option.wa-init-mode-active {
+    border-color: #0052CC;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.08);
+}
+.wa-init-mode-option input[type="radio"] { margin: 3px 0 0; flex-shrink: 0; }
+.wa-init-mode-option:has(input:disabled) { cursor: not-allowed; opacity: 0.55; }
+.wa-init-mode-text { display: flex; flex-direction: column; gap: 2px; }
+.wa-init-mode-label { font-size: 13px; font-weight: 600; color: #1e1e1e; }
+.wa-init-mode-desc { font-size: 12px; color: #6b7280; line-height: 1.5; }
+.wa-init-mode-helper { margin: 12px 0 0; }
+.wa-init-mode-note { margin: 8px 0 0; color: #9A3412; }
+
 /* Custom trigger info box */
 .wa-custom-trigger-info {
     margin-top: 16px;

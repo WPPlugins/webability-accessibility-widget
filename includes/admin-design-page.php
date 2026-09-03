@@ -15,7 +15,14 @@ function webability_acwg_render_design_page() {
     if (!isset($positions[$o['position']])) {
         $o['position'] = 'bottom-right';
     }
-    // Normalize icon type
+    $icon_types = [
+        'm-full'    => 'Full Widget',
+        'm-compact' => 'Compact Widget',
+        'hidden'    => 'Custom Trigger',
+    ];
+    // Normalize icon type. $icon_types must be defined before this check:
+    // isset() on an undefined variable is silently false and used to reset
+    // every stored icon_type to m-full on render.
     if (!isset($o['icon_type']) || !isset($icon_types[$o['icon_type']])) {
         $o['icon_type'] = 'm-full';
     }
@@ -43,11 +50,23 @@ function webability_acwg_render_design_page() {
         'large'  => 'Large',
     ];
     $colors = ['#2563eb','#7c3aed','#059669','#dc2626','#d97706','#0891b2','#4f46e5','#1e1e1e'];
-    $icon_types = [
-        'm-full'    => 'Full Widget',
-        'm-compact' => 'Compact Widget',
-        'hidden'    => 'Custom Trigger',
+    // Load timing (data-asw-init). Copy matches the dashboard Install tab.
+    $init_modes = [
+        'immediate' => [
+            'label' => 'Immediate (default)',
+            'desc'  => 'Loads with the page. Fixes and the launcher are in place before the page is interactive.',
+        ],
+        'idle' => [
+            'label' => 'After the page is idle',
+            'desc'  => 'Waits until the browser has finished loading the page and is idle. Fixes and the launcher appear a moment later.',
+        ],
+        'interaction' => [
+            'label' => 'On first interaction',
+            'desc'  => 'Waits for the first real keypress, tap, click or mouse-wheel scroll, or ten seconds after load. Scripted focus or scrolling does not count. Fixes and the launcher appear after that. Keyboard users get the launcher on their first Tab.',
+        ],
     ];
+    $o['init_mode'] = webability_acwg_sanitize_init_mode(isset($o['init_mode']) ? $o['init_mode'] : 'immediate');
+    $is_custom_trigger = $o['icon_type'] === 'hidden';
     ?>
     <div id="webability-design" class="wa-design-wrap">
         <form method="post" action="options.php" id="wa-design-form">
@@ -134,6 +153,24 @@ function webability_acwg_render_design_page() {
                             <code class="wa-snippet">onclick="document.querySelector('.asw-menu-btn')?.click()"</code>
                             <p class="wa-design-card-desc">Perfect for integrating with your existing navigation, help buttons, or any custom UI elements.</p>
                         </div>
+                    </div>
+
+                    <!-- Load timing -->
+                    <div class="wa-design-card">
+                        <h3 class="wa-design-card-title">Load timing</h3>
+                        <div class="wa-init-mode-options" id="wa-init-mode-options">
+                            <?php foreach ($init_modes as $val => $mode): ?>
+                            <label class="wa-init-mode-option <?php echo $o['init_mode'] === $val ? 'wa-init-mode-active' : ''; ?>">
+                                <input type="radio" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[init_mode]" value="<?php echo esc_attr($val); ?>" <?php checked($o['init_mode'], $val); ?> <?php disabled($is_custom_trigger); ?>>
+                                <span class="wa-init-mode-text">
+                                    <span class="wa-init-mode-label"><?php echo esc_html($mode['label']); ?></span>
+                                    <span class="wa-init-mode-desc"><?php echo esc_html($mode['desc']); ?></span>
+                                </span>
+                            </label>
+                            <?php endforeach; ?>
+                        </div>
+                        <p class="wa-design-card-desc wa-init-mode-helper">Lazy options reduce the widget's share of your page load score. They delay the accessibility fixes by the same amount.</p>
+                        <p class="wa-design-card-desc wa-init-mode-note" id="wa-init-mode-note" style="display:<?php echo $is_custom_trigger ? 'block' : 'none'; ?>;">Button Trigger always loads immediately, so your own button opens the enhancer from the first click.</p>
                     </div>
                 </div>
 

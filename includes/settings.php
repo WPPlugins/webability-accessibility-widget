@@ -11,6 +11,7 @@ function webability_acwg_defaults() {
     'trigger_size'   => 'medium',
     'widget_color'   => '#2563eb',
     'icon_type'      => 'm-full',
+    'init_mode'      => 'immediate',
   ];
 }
 
@@ -88,6 +89,9 @@ function wa_sanitize($in) {
 
   $valid_icon_types = ['m-full', 'm-compact', 'hidden'];
   $out['icon_type'] = isset($in['icon_type']) && in_array($in['icon_type'], $valid_icon_types) ? $in['icon_type'] : 'm-full';
+
+  // Load timing (data-asw-init): whitelist lives in includes/script-tag.php
+  $out['init_mode'] = webability_acwg_sanitize_init_mode(isset($in['init_mode']) ? $in['init_mode'] : 'immediate');
 
   return $out;
 }
