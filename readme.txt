@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.10
+Stable tag: 2.3.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,14 +23,12 @@ AI-powered accessibility widget for WCAG 2.2, ADA, Section 508, and EAA complian
 = Key Features =
 
 * **Easy Setup**: One-click installation with automatic script generation
-* **Accessibility Scanner**: Scan your site for WCAG violations powered by AI
-* **Native WordPress Fixes**: Fix alt text, headings, skip navigation, and more directly in WordPress
-* **Customizable Position**: Choose from 8 positions (corners, center sides, top/bottom center)
+* **Customizable Position**: Choose from 6 positions (4 corners, plus center-left and center-right)
 * **Pixel-Perfect Positioning**: Fine-tune widget placement with offset controls
 * **Domain Verification**: Built-in verification system to ensure proper setup
 * **Lightweight**: Minimal impact on your site's performance
 * **Responsive Design**: Works seamlessly on all devices
-* **Privacy Focused**: No tracking, no data collection
+* **Privacy Focused**: No visitor tracking or data collection. The plugin does send an anonymous diagnostic report to WebAbility if the Accessibility Statement fails to save, so we can fix the problem proactively — see External Services below.
 
 = Accessibility Features =
 
@@ -81,7 +79,7 @@ Yes, you need to register your domain at WebAbility.io to use this widget. The p
 
 = Is the widget customizable? =
 
-Yes! You can choose from 4 corner positions and fine-tune the placement with pixel-perfect offset controls.
+Yes! You can choose from 6 positions (4 corners plus center-left/center-right) and fine-tune the placement with pixel-perfect offset controls.
 
 = Does this affect my site's performance? =
 
@@ -93,11 +91,11 @@ Yes, the WebAbility widget is designed to work with any WordPress theme as it's 
 
 = Can I hide the widget for logged-in users? =
 
-Yes, there's an option to exclude the widget from appearing for logged-in users (like administrators).
+No — as of 2.3.5 the widget always shows for everyone, including logged-in users, so accessibility isn't lost for people who need it at checkout or in a members area.
 
 = Is this GDPR compliant? =
 
-Yes, the WebAbility widget respects user privacy and doesn't collect or track personal data.
+The widget itself does not track or collect visitor data. The plugin does send one anonymous diagnostic report to WebAbility's error-tracking service if the Accessibility Statement fails to save in wp-admin (failure type, HTTP status, your site's domain, and plugin/WordPress/PHP versions — never statement content, login details, or visitor data). See External Services below; you can disable it there.
 
 == Screenshots ==
 
@@ -108,6 +106,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 5. Widget Design tab in WordPress: position, size, language, trigger icon and the Load timing option.
 
 == Changelog ==
+
+= 2.3.11 =
+* DOCS: Removed listing claims that didn't match shipped code (Accessibility Scanner / Native WordPress Fixes — that feature is not currently active), fixed the privacy/GDPR wording to match the plugin's existing diagnostic-report disclosure, fixed the position count (6, not 8) and the "hide for logged-in users" FAQ answer (that option was removed in 2.3.5). Added a top-level External Services section. No functional changes.
 
 = 2.3.10 =
 * NEW: "Load timing" option on the Widget Design tab. Choose Immediate (default, unchanged output), After the page is idle, or On first interaction. The lazy options add data-asw-init to the widget script tag and reduce the widget's share of your page load score; they delay the accessibility fixes by the same amount. Custom Trigger mode always loads immediately.
@@ -187,6 +188,9 @@ Yes, the WebAbility widget respects user privacy and doesn't collect or track pe
 
 == Upgrade Notice ==
 
+= 2.3.11 =
+Docs-only release: corrected listing/FAQ claims to match shipped functionality. No functional changes.
+
 = 2.3.3 =
 Fix: Trigger Size dropdown (small / medium / large) now correctly resizes the launcher icon. Update to make the size setting work.
 
@@ -211,6 +215,12 @@ Contact the Webability support team at support@webability.io
 
 == Privacy Policy ==
 
-The WebAbility widget respects user privacy and operates in compliance with GDPR and other privacy regulations. It does not collect personal data from your site visitors.
+The WebAbility widget does not collect or track personal data from your site visitors. See External Services below for the one diagnostic report the plugin itself can send to WebAbility.
 
-External service — error diagnostics: When the Accessibility Statement fails to save in wp-admin, the plugin sends an anonymous diagnostic report to WebAbility's error-tracking service (GlitchTip, self-hosted at server.techywebsolutions.com) so we can detect and fix problems proactively. The report contains only: the failure type, the HTTP status, a short snippet of the server response, your site's domain, and the plugin/WordPress/PHP versions. It never includes your statement content, login details, nonces, or any site-visitor data. This runs only in the admin area, only on a save failure. To disable it, define `WEBABILITY_ACWG_DISABLE_REPORTING` as true in wp-config.php, or use the `webability_acwg_error_reporting_enabled` filter.
+== External Services ==
+
+This plugin connects to the following third-party services:
+
+**WebAbility.io** (required) — the widget script is loaded from webability.io's CDN so it can render the accessibility toolbar and apply your configured fixes. Your site's domain is sent so WebAbility can serve the correct configuration. See [WebAbility's Terms of Service](https://www.webability.io/terms-of-use) and [Privacy Policy](https://www.webability.io/privacy-policy).
+
+**GlitchTip (error diagnostics, self-hosted at server.techywebsolutions.com)** — when the Accessibility Statement fails to save in wp-admin, the plugin sends one anonymous diagnostic report so WebAbility can detect and fix problems proactively. The report contains only: the failure type, the HTTP status, a short snippet of the server response, your site's domain, and the plugin/WordPress/PHP versions. It never includes your statement content, login details, nonces, or any site-visitor data. This runs only in the admin area, only on a save failure. To disable it, define `WEBABILITY_ACWG_DISABLE_REPORTING` as true in wp-config.php, or use the `webability_acwg_error_reporting_enabled` filter.
