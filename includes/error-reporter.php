@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * Lightweight error reporting to WebAbility's self-hosted GlitchTip
+ * Lightweight error reporting to WebAbility's GlitchTip at errors.webability.io
  * (Sentry-API compatible). No SDK — a single minimal "store" POST.
  *
  * Privacy: sends ONLY diagnostic context — site host, plugin/WP/PHP version,
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
  */
 
 if (!defined('WEBABILITY_ACWG_GLITCHTIP_DSN')) {
-    define('WEBABILITY_ACWG_GLITCHTIP_DSN', 'https://2bde226c8cb2470d8afc0c92ba219d20@glitchtip-d6xoleppxxckdnfnq8xxlvxg.server.techywebsolutions.com/4');
+    define('WEBABILITY_ACWG_GLITCHTIP_DSN', 'https://2bde226c8cb2470d8afc0c92ba219d20@errors.webability.io/4');
 }
 
 function webability_acwg_reporting_enabled() {

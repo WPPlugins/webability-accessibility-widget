@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.11
+Stable tag: 2.3.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,9 @@ The widget itself does not track or collect visitor data. The plugin does send o
 
 == Changelog ==
 
+= 2.3.12 =
+* Error reports now go to errors.webability.io. Shorter External Services text. No other changes.
+
 = 2.3.11 =
 * DOCS: Removed listing claims that didn't match shipped code (Accessibility Scanner / Native WordPress Fixes — that feature is not currently active), fixed the privacy/GDPR wording to match the plugin's existing diagnostic-report disclosure, fixed the position count (6, not 8) and the "hide for logged-in users" FAQ answer (that option was removed in 2.3.5). Added a top-level External Services section. No functional changes.
 
@@ -188,6 +191,9 @@ The widget itself does not track or collect visitor data. The plugin does send o
 
 == Upgrade Notice ==
 
+= 2.3.12 =
+Error reports now go to a WebAbility address. No other changes.
+
 = 2.3.11 =
 Docs-only release: corrected listing/FAQ claims to match shipped functionality. No functional changes.
 
@@ -219,8 +225,8 @@ The WebAbility widget does not collect or track personal data from your site vis
 
 == External Services ==
 
-This plugin connects to the following third-party services:
+This plugin connects to the following WebAbility services:
 
 **WebAbility.io** (required) — the widget script is loaded from webability.io's CDN so it can render the accessibility toolbar and apply your configured fixes. Your site's domain is sent so WebAbility can serve the correct configuration. See [WebAbility's Terms of Service](https://www.webability.io/terms-of-use) and [Privacy Policy](https://www.webability.io/privacy-policy).
 
-**GlitchTip (error diagnostics, self-hosted at server.techywebsolutions.com)** — when the Accessibility Statement fails to save in wp-admin, the plugin sends one anonymous diagnostic report so WebAbility can detect and fix problems proactively. The report contains only: the failure type, the HTTP status, a short snippet of the server response, your site's domain, and the plugin/WordPress/PHP versions. It never includes your statement content, login details, nonces, or any site-visitor data. This runs only in the admin area, only on a save failure. To disable it, define `WEBABILITY_ACWG_DISABLE_REPORTING` as true in wp-config.php, or use the `webability_acwg_error_reporting_enabled` filter.
+**WebAbility error reports** — if saving the Accessibility Statement fails, the plugin sends a short error report (error type, site domain, version numbers) to errors.webability.io so we can fix it. To turn it off, add `define('WEBABILITY_ACWG_DISABLE_REPORTING', true);` to wp-config.php.
