@@ -35,13 +35,7 @@ add_action('admin_enqueue_scripts', function($hook){
     'site_host' => wp_parse_url(home_url(), PHP_URL_HOST),
     'plugin_version' => WEBABILITY_WIDGET_VERSION,
   ]);
-  // Scanner JS disabled for now
-  // wp_enqueue_script('webability-acwg-scanner', plugins_url('../wa-admin-scanner.js', __FILE__), [], WEBABILITY_WIDGET_VERSION, true);
-  // wp_localize_script('webability-acwg-scanner', 'WEBABILITY_SCANNER', [
-  //   'ajax'  => admin_url('admin-ajax.php'),
-  //   'nonce' => wp_create_nonce('webability_acwg_scanner_nonce'),
-  // ]);
-  wp_enqueue_style('webability-acwg-scanner-css', plugins_url('../wa-admin-scanner.css', __FILE__), [], WEBABILITY_WIDGET_VERSION);
+  wp_enqueue_style('webability-acwg-admin-css', plugins_url('../wa-admin.css', __FILE__), [], WEBABILITY_WIDGET_VERSION);
 });
 
 function webability_acwg_render_admin_page() {
@@ -57,11 +51,6 @@ function webability_acwg_render_admin_page() {
       <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=design')); ?>" class="nav-tab <?php echo $active_tab === 'design' ? 'nav-tab-active' : ''; ?>">
         <?php esc_html_e('Widget Design', 'webability-accessibility-widget'); ?>
       </a>
-      <!-- Scanner tab disabled for now
-      <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=scanner')); ?>" class="nav-tab <?php echo $active_tab === 'scanner' ? 'nav-tab-active' : ''; ?>">
-        <?php esc_html_e('Scanner', 'webability-accessibility-widget'); ?>
-      </a>
-      -->
       <a href="<?php echo esc_url(admin_url('admin.php?page=webability&tab=statement')); ?>" class="nav-tab <?php echo $active_tab === 'statement' ? 'nav-tab-active' : ''; ?>">
         <?php esc_html_e('Statement', 'webability-accessibility-widget'); ?>
       </a>
@@ -134,12 +123,6 @@ function webability_acwg_render_admin_page() {
     <div class="wa-tab-content">
       <?php webability_acwg_render_design_page(); ?>
     </div>
-    <?php /* Scanner disabled for now
-    elseif ($active_tab === 'scanner'): ?>
-    <div class="wa-tab-content">
-      <?php webability_acwg_render_scanner_page(); ?>
-    </div>
-    <?php */ ?>
     <?php elseif ($active_tab === 'statement'): ?>
     <div class="wa-tab-content">
       <?php webability_acwg_render_statement_page(); ?>

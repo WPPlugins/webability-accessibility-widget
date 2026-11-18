@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.12
+Stable tag: 2.3.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,9 @@ The widget itself does not track or collect visitor data. The plugin does send o
 
 == Changelog ==
 
+= 2.3.13 =
+* Removed unused scanner code and its styles. No visible changes.
+
 = 2.3.12 =
 * Error reports now go to errors.webability.io. Shorter External Services text. No other changes.
 
@@ -190,6 +193,9 @@ The widget itself does not track or collect visitor data. The plugin does send o
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.3.13 =
+Removes unused code. No visible changes.
 
 = 2.3.12 =
 Error reports now go to a WebAbility address. No other changes.
