@@ -26,24 +26,7 @@ function webability_acwg_render_design_page() {
     if (!isset($o['icon_type']) || !isset($icon_types[$o['icon_type']])) {
         $o['icon_type'] = 'm-full';
     }
-    $languages = [
-        'en' => 'English',
-        'es' => 'Spanish',
-        'fr' => 'French',
-        'de' => 'German',
-        'pt' => 'Portuguese',
-        'it' => 'Italian',
-        'nl' => 'Dutch',
-        'pl' => 'Polish',
-        'ru' => 'Russian',
-        'ja' => 'Japanese',
-        'ko' => 'Korean',
-        'zh' => 'Chinese',
-        'ar' => 'Arabic',
-        'he' => 'Hebrew',
-        'hi' => 'Hindi',
-        'auto' => 'Auto-detect',
-    ];
+    $languages = webability_acwg_languages();
     $sizes = [
         'small'  => 'Small',
         'medium' => 'Medium',
@@ -72,6 +55,8 @@ function webability_acwg_render_design_page() {
         <form method="post" action="options.php" id="wa-design-form">
             <?php settings_fields('webability_settings'); ?>
             <input type="hidden" name="<?php echo esc_attr(WEBABILITY_ACWG_OPT_KEY); ?>[enabled]" value="<?php echo esc_attr($o['enabled']); ?>">
+
+            <p class="description">Position and launcher style saved in your WebAbility dashboard override the settings on this tab. Colors, logo and toolbar options are set in the dashboard.</p>
 
             <div class="wa-design-grid">
                 <!-- Left: Settings -->

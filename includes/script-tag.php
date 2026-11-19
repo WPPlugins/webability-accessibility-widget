@@ -8,6 +8,58 @@ if (!defined('ABSPATH')) exit;
  */
 
 /**
+ * Languages the widget can load, keyed by the exact code the widget's
+ * LANGUAGE_FILE_MAP accepts (case-sensitive: "pt-BR", "zh-Hant").
+ */
+function webability_acwg_languages() {
+  return [
+    'auto'    => 'Auto-detect',
+    'en'      => 'English',
+    'ar'      => 'Arabic',
+    'bg'      => 'Bulgarian',
+    'bn'      => 'Bengali',
+    'ca'      => 'Catalan',
+    'zh'      => 'Chinese (Simplified)',
+    'zh-Hant' => 'Chinese (Traditional)',
+    'hr'      => 'Croatian',
+    'cs'      => 'Czech',
+    'nl'      => 'Dutch',
+    'fi'      => 'Finnish',
+    'fr'      => 'French',
+    'ka'      => 'Georgian',
+    'de'      => 'German',
+    'el'      => 'Greek',
+    'he'      => 'Hebrew',
+    'hi'      => 'Hindi',
+    'hu'      => 'Hungarian',
+    'is'      => 'Icelandic',
+    'id'      => 'Indonesian',
+    'it'      => 'Italian',
+    'ja'      => 'Japanese',
+    'ko'      => 'Korean',
+    'lv'      => 'Latvian',
+    'lt'      => 'Lithuanian',
+    'ms'      => 'Malay',
+    'no'      => 'Norwegian',
+    'fa'      => 'Persian',
+    'pl'      => 'Polish',
+    'pt'      => 'Portuguese',
+    'pt-BR'   => 'Portuguese (Brazil)',
+    'ro'      => 'Romanian',
+    'ru'      => 'Russian',
+    'sr'      => 'Serbian',
+    'sk'      => 'Slovak',
+    'es'      => 'Spanish',
+    'sv'      => 'Swedish',
+    'ta'      => 'Tamil',
+    'th'      => 'Thai',
+    'tr'      => 'Turkish',
+    'uk'      => 'Ukrainian',
+    'vi'      => 'Vietnamese',
+  ];
+}
+
+/**
  * Whitelist for the "Load timing" option (data-asw-init). The widget accepts
  * exactly these three values; "immediate" is the default and is expressed by
  * omitting the attribute.
@@ -34,9 +86,7 @@ function webability_acwg_widget_script_attrs(array $o) {
   $offset_y = isset($o['offset_y']) ? $o['offset_y'] : 15;
   $offset = esc_attr($offset_x . ',' . $offset_y);
   $lang = esc_attr(isset($o['language']) ? $o['language'] : 'en');
-  $color = esc_attr(isset($o['widget_color']) ? $o['widget_color'] : '#2563eb');
   $size_raw = isset($o['trigger_size']) ? $o['trigger_size'] : 'medium';
-  $size = esc_attr($size_raw);
   $icon_type_raw = isset($o['icon_type']) ? $o['icon_type'] : 'm-full';
 
   // The widget reads launcher size from the size prefix on data-asw-icon-type
@@ -66,11 +116,7 @@ function webability_acwg_widget_script_attrs(array $o) {
 
   return ' data-asw-lang="' . $lang . '"'
        . ' data-asw-position="' . $position . '"'
-       . ' data-asw-debug="false"'
-       . ' data-asw-analyzer="true"'
        . ' data-asw-offset="' . $offset . '"'
-       . ' data-asw-color="' . $color . '"'
-       . ' data-asw-size="' . $size . '"'
        . ' data-asw-icon-type="' . $icon_type . '"'
        . $init_attr
        . ' data-no-optimize="1"'

@@ -74,8 +74,7 @@ function wa_sanitize($in) {
   $out['offset_y'] = isset($in['offset_y']) ? max(-999, min(999, intval($in['offset_y']))) : 0;
 
   // Widget design options
-  $valid_languages = ['en','es','fr','de','pt','it','nl','pl','ru','ja','ko','zh','ar','he','hi','auto'];
-  $out['language'] = isset($in['language']) && in_array($in['language'], $valid_languages) ? $in['language'] : 'en';
+  $out['language'] = isset($in['language']) && array_key_exists($in['language'], webability_acwg_languages()) ? $in['language'] : 'en';
 
   $valid_sizes = ['small','medium','large'];
   $out['trigger_size'] = isset($in['trigger_size']) && in_array($in['trigger_size'], $valid_sizes) ? $in['trigger_size'] : 'medium';

@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.13
+Stable tag: 2.3.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,11 @@ The widget itself does not track or collect visitor data. The plugin does send o
 
 == Changelog ==
 
+= 2.3.14 =
+* Widget language list now has all 42 languages the widget supports (was 15).
+* Widget Design tab notes that launcher settings saved in the WebAbility dashboard take priority.
+* Removed script attributes the widget ignores.
+
 = 2.3.13 =
 * Removed unused scanner code and its styles. No visible changes.
 
@@ -193,6 +198,9 @@ The widget itself does not track or collect visitor data. The plugin does send o
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.3.14 =
+Adds 27 widget languages.
 
 = 2.3.13 =
 Removes unused code. No visible changes.
