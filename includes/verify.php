@@ -22,20 +22,15 @@ add_action('wp_ajax_webability_acwg_verify', function () {
         ]),
     ]);
 
-    if (is_wp_error($resp)) {
-        wp_send_json(['ok' => false, 'msg' => 'Could not reach the verification service. Please try again later.']);
+    $data = is_wp_error($resp) ? null : json_decode(wp_remote_retrieve_body($resp), true);
+    $validation = $data['data']['validateToken']['validation'] ?? null;
+
+    // An outage or an API error is not a "not found" answer: keep the stored state.
+    if (wp_remote_retrieve_response_code($resp) !== 200 || !is_string($validation)) {
+        wp_send_json(['ok' => false, 'unreachable' => true, 'msg' => 'Could not reach the verification service. Please try again later.']);
     }
 
-    $code = wp_remote_retrieve_response_code($resp);
-    $body = wp_remote_retrieve_body($resp);
-    $data = json_decode($body, true);
-
-    if ($code !== 200 || json_last_error() !== JSON_ERROR_NONE) {
-        wp_send_json(['ok' => false, 'msg' => 'Domain not found in your WebAbility dashboard']);
-    }
-
-    $detected = isset($data['data']['validateToken']['validation'])
-        && $data['data']['validateToken']['validation'] === 'found';
+    $detected = $validation === 'found';
 
     update_option('webability_verified', $detected ? 1 : 0, true);
 

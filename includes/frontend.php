@@ -16,7 +16,9 @@ add_action('wp_enqueue_scripts', function () {
   // Enqueue WebAbility script with user settings
   wp_enqueue_script(
     'webability-widget',
-    'https://widget-v2.webability.io/widget.min.js',
+    // enhancer.webability.io is the widget host the product publishes (website/src/lib/widgetSnippet.js).
+    // widget-v2 and widget are legacy names kept alive for older installs, and our guides must not teach them.
+    'https://enhancer.webability.io/widget.min.js',
     array(),
     '1.0.0',
     true // Load in footer

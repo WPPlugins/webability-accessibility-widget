@@ -397,7 +397,7 @@
     margin-bottom: 6px;
     letter-spacing: 0.01em;
 }
-.wa-required { color: #ef4444; }
+.wa-required { color: #dc2626; }
 .wa-input {
     width: 100%;
     padding: 10px 14px;
@@ -411,7 +411,7 @@
     transition: border-color 0.15s, box-shadow 0.15s;
     font-family: inherit;
 }
-.wa-input::placeholder { color: #9ca3af; }
+.wa-input::placeholder { color: #6b7280; }
 .wa-input:hover { border-color: #9ca3af; }
 .wa-input:focus,
 .wa-select:focus {
@@ -507,7 +507,7 @@
 }
 .wa-stmt-empty svg { opacity: 0.3; }
 .wa-stmt-empty p { margin: 12px 0 0; font-size: 15px; color: #6b7280; font-weight: 500; }
-.wa-stmt-hint { font-size: 13px !important; color: #9ca3af !important; font-weight: 400 !important; }
+.wa-stmt-hint { font-size: 13px !important; color: #6b7280 !important; font-weight: 400 !important; }
 
 .wa-stmt-msg {
     margin-top: 12px;
@@ -574,7 +574,7 @@
 }
 .wa-toggle-arrow {
     font-size: 10px;
-    color: #9ca3af;
+    color: #6b7280;
     transition: transform 0.2s;
     line-height: 1;
 }
@@ -677,12 +677,6 @@
     line-height: 1.4;
     box-shadow: none;
     width: 100%;
-}
-#webability-statement input[type="text"].wa-input::placeholder,
-#webability-statement input[type="url"].wa-input::placeholder,
-#webability-statement input[type="email"].wa-input::placeholder,
-#webability-statement input[type="tel"].wa-input::placeholder {
-    color: #9ca3af;
 }
 #webability-statement input.wa-input:hover,
 #webability-design input[type="number"]:hover {
@@ -1051,6 +1045,12 @@
 .wa-toggle-switch input:checked + .wa-toggle-slider::before {
     transform: translateX(20px);
 }
+/* The checkbox itself is opacity:0/0x0, so core's focus ring has no area.
+   Draw the ring on the visible track when the switch is keyboard-focused. */
+#webability-settings .wa-toggle-switch input:focus-visible + .wa-toggle-slider {
+    outline: 2px solid #0052CC;
+    outline-offset: 2px;
+}
 .wa-toggle-text {
     font-size: 14px;
     color: #4b5563;
@@ -1150,7 +1150,7 @@
     margin: 0;
 }
 .wa-verify-success .wa-verify-msg {
-    color: #16a34a;
+    color: #166534;
     font-weight: 600;
 }
 .wa-verify-error .wa-verify-msg {

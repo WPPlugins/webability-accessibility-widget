@@ -16,6 +16,9 @@
       if(j.ok){
         if(statusMsg) statusMsg.textContent = '✅ Domain verified';
         if(statusBox) statusBox.className = 'wa-verify-status wa-verify-success';
+      } else if(j.unreachable){
+        if(statusMsg) statusMsg.textContent = '⚠️ ' + j.msg;
+        if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';
       } else {
         if(statusMsg) statusMsg.textContent = '❌ Not detected — register at webability.io';
         if(statusBox) statusBox.className = 'wa-verify-status wa-verify-error';

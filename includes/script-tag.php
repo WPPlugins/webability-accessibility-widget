@@ -92,15 +92,21 @@ function webability_acwg_widget_script_attrs(array $o) {
   // The widget reads launcher size from the size prefix on data-asw-icon-type
   // (s-full, m-full, l-full, etc.) — not from data-asw-size. Sync the user's
   // Trigger Size selection into the icon-type prefix so the dropdown actually
-  // resizes the launcher.
-  $size_prefix_map = ['small' => 's', 'medium' => 'm', 'large' => 'l'];
-  $size_prefix = isset($size_prefix_map[$size_raw]) ? $size_prefix_map[$size_raw] : 'm';
-  // Replace the leading prefix on icon-type if it already has one (s-/m-/l-);
-  // otherwise prepend the size prefix.
-  if (preg_match('/^[sml]-/', $icon_type_raw)) {
-    $icon_type_synced = $size_prefix . substr($icon_type_raw, 1);
+  // resizes the launcher. "hidden" (custom trigger) is not a sized icon: the
+  // widget's parseIconType knows only "hidden" and s|m|l-(full|compact), so
+  // any prefix there yields an unknown value and the launcher stays visible.
+  if ($icon_type_raw === 'hidden') {
+    $icon_type_synced = 'hidden';
   } else {
-    $icon_type_synced = $size_prefix . '-' . $icon_type_raw;
+    $size_prefix_map = ['small' => 's', 'medium' => 'm', 'large' => 'l'];
+    $size_prefix = isset($size_prefix_map[$size_raw]) ? $size_prefix_map[$size_raw] : 'm';
+    // Replace the leading prefix on icon-type if it already has one (s-/m-/l-);
+    // otherwise prepend the size prefix.
+    if (preg_match('/^[sml]-/', $icon_type_raw)) {
+      $icon_type_synced = $size_prefix . substr($icon_type_raw, 1);
+    } else {
+      $icon_type_synced = $size_prefix . '-' . $icon_type_raw;
+    }
   }
   $icon_type = esc_attr($icon_type_synced);
 

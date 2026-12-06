@@ -4,7 +4,7 @@ Tags: accessibility, WCAG, ADA, web accessibility, accessibility widget
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.14
+Stable tag: 2.3.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,18 @@ The widget itself does not track or collect visitor data. The plugin does send o
 
 == Changelog ==
 
+= 2.3.17 =
+* The widget loads from enhancer.webability.io, the host our guides publish. The older widget-v2.webability.io and widget.webability.io names keep working; nothing changes on your site.
+
+= 2.3.16 =
+* Custom trigger mode hides the launcher again, as the setting describes.
+* Keyboard focus is visible on the Widget Status toggle.
+* Four admin text colours now meet the WCAG AA contrast minimum.
+
+= 2.3.15 =
+* Verify Installation shows "Could not reach the verification service" when the WebAbility API fails. Before, it showed "Not detected — register" even for registered domains.
+* An API failure no longer clears the stored "Domain verified" state.
+
 = 2.3.14 =
 * Widget language list now has all 42 languages the widget supports (was 15).
 * Widget Design tab notes that launcher settings saved in the WebAbility dashboard take priority.
@@ -198,6 +210,15 @@ The widget itself does not track or collect visitor data. The plugin does send o
 * WordPress 6.8 compatibility
 
 == Upgrade Notice ==
+
+= 2.3.17 =
+The widget loads from our published host. No setting or appearance changes.
+
+= 2.3.16 =
+Fixes the custom trigger launcher, keyboard focus on the Widget Status toggle, and four low-contrast admin text colours.
+
+= 2.3.15 =
+Verify no longer reports a registered domain as not detected during an API outage.
 
 = 2.3.14 =
 Adds 27 widget languages.
